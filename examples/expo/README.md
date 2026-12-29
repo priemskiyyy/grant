@@ -1,6 +1,6 @@
 # Grant on a phone
 
-The help desk of `examples/desk` once more, to see on a phone how a role disappears while the app is open. **Nobody has seen it on a phone yet.**
+The help desk of `examples/desk` once more, to see on a phone how a role disappears while the app is open. [It was seen](../../docs/verification.md#phones) on an iPhone and on an Android phone.
 
 Start the desk, so that the phone can reach it:
 
@@ -31,6 +31,7 @@ Do not start the desk again in between. Its database lives in its process, so th
 ## What is different on a phone
 
 - A phone has no `EventSource`. `src/createStream.ts` is one, for `listen` of `@priemskiyyy/grant-http`.
+- An iPhone says that it is connected only after the first byte. So the desk writes a line as soon as somebody connects, and [your server has to do the same](../../packages/http/README.md#when-it-loads-again).
 - `foreground(AppState)` asks again when somebody comes back to the app.
 - `src/resources.ts` is missing here on purpose. The rules are the file of the desk, and `tsconfig.json` says where it is.
 

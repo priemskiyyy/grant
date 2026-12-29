@@ -5,7 +5,7 @@ description: "What each check of Grant proves, what it does not, and what nobody
 
 # What was checked
 
-The query of a list agrees with the check in a real Postgres, in SQLite and in D1, with rules, people and rows that nobody chose. Two people in two browsers saw a role disappear. **Nobody has seen it on a real phone.**
+The query of a list agrees with the check in a real Postgres, in SQLite and in D1, with rules, people and rows that nobody chose. Two people in two browsers saw a role disappear. The same was seen on an iPhone and on an Android phone.
 
 ## The laws
 
@@ -41,9 +41,18 @@ Rules that somebody wrote for a test only prove something about those rules. So 
 
 Minified and with gzip: 8.6 KB for the core, and 9.7 KB together with the hooks and HTTP. `pnpm test:package` measures it, and fails when it grows.
 
+## Phones
+
+`examples/expo` ran as a release on 29 December 2026, with [the six steps of its guide](https://github.com/priemskiyyy/grant/tree/main/examples/expo#what-to-look-at).
+
+| Device                  | What it showed                                                                                                                                                               |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Galaxy A14, Android 15  | All six steps. The buttons went grey at once, also after the app was in the background, and 2 seconds after the network was back                                             |
+| iPhone 12 Pro, iOS 18.3 | Steps 1 to 5. A change in the first 3 seconds after coming back was missed, because the server said nothing when the app connected. The desk does now, and it was seen again |
+
 ## What nobody has tried
 
-- **A real phone.** The hooks, the HTTP adapter and `foreground` run in tests and use nothing of a browser, and [`examples/expo`](https://github.com/priemskiyyy/grant/tree/main/examples/expo) is ready with a list of what to look at. Nobody has done that yet.
+- **The network of an iPhone, off and on.** It was only tried on Android.
 - **Safari and Firefox.**
 - **An app with Vue, Solid or Svelte.** Their tests run in a real Chromium, with the page of a server that wakes up, and the packages run as somebody installs them. Nobody has written an app with them yet, also not with Nuxt, SolidStart or SvelteKit.
 - **MySQL and MongoDB.** `where()` is data, so somebody can write it. `drizzle()` refuses what it does not know.

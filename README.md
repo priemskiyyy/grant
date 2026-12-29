@@ -2,7 +2,7 @@
 
 **Who may do what, and why not.** Written once, as data, and asked by the server, the query of the list and the button. A "no" comes with its reason, and a test sends every kind of person to your real server.
 
-> This is the first version. The query agrees with the check in a real Postgres, SQLite and D1, with random rules and random rows. **Nobody has seen it on a real phone.** [What was checked, and what was not](docs/verification.md).
+> This is the first version. The query agrees with the check in a real Postgres, SQLite and D1, with random rules and random rows. Somebody saw a role disappear on an iPhone and on an Android phone. [What was checked, and what was not](docs/verification.md).
 
 ```text
 if (user.role === "admin" || ticket.assignee === user.id) reply(ticket);
