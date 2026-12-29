@@ -39,7 +39,7 @@ Rules that somebody wrote for a test only prove something about those rules. So 
 
 ## Sizes
 
-Minified and with gzip: 8.6 KB for the core, and 9.7 KB together with the hooks and HTTP. `pnpm test:package` measures it, and fails when it grows.
+Minified and with gzip: 8.7 KB for the core, and 9.8 KB together with the hooks and HTTP. `pnpm test:package` measures it, and fails when it grows.
 
 ## Phones
 
@@ -49,6 +49,17 @@ Minified and with gzip: 8.6 KB for the core, and 9.7 KB together with the hooks 
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Galaxy A14, Android 15  | All six steps. The buttons went grey at once, also after the app was in the background, and 2 seconds after the network was back                                             |
 | iPhone 12 Pro, iOS 18.3 | Steps 1 to 5. A change in the first 3 seconds after coming back was missed, because the server said nothing when the app connected. The desk does now, and it was seen again |
+
+The code of 0.2.0 ran on both on the same day, again as a release:
+
+| What happened                                               | Galaxy A14                                                                                                                                | iPhone 12 Pro                                                                                                                |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| A role was taken away and given back while the app was open | Grey, and back, within 1.5 seconds. The button said who may press it, in the words of `createExplain`                                     | The same                                                                                                                     |
+| It was taken away while the app was in the background       | Grey when the app came back, and back once the role was given again                                                                       | The same                                                                                                                     |
+| It was taken away while the phone had no network            | The app kept what it knew, and was grey 5 seconds after the network was back. "Load again" showed no ticket then, and three with the role | Not tried                                                                                                                    |
+| A role ended by a `Date`, 12 to 45 seconds later            | Grey in the same second, in two runs                                                                                                      | It could be pressed up to 0.2 seconds before the end, and was grey at the next reading, at most 0.5 seconds later. Four runs |
+
+The server said nothing about that end. JSON has no `Date`, so the app of this trial made one of the number that the desk had sent. The app in the repository does not do that.
 
 ## What nobody has tried
 
