@@ -122,9 +122,13 @@ A moment in milliseconds is no good revision, because two servers have two clock
 
 ## For a week
 
-`until` is a moment in milliseconds. After it, the role gives nothing, also when nobody loads anything again: Grant sets an alarm, and the button goes away by itself.
+`until` is a moment: a `Date`, or its milliseconds. After it, the role gives nothing, also when nobody loads anything again: Grant sets an alarm, and the button goes away by itself.
 
-It is a number, because a `Date` does not survive JSON. `null` is the way of a database to say that there is no end, and Grant takes it for that. Anything else that is not a number, such as a text, is an end that nobody can read. Then none of the rights of this person are loaded, and every answer is `unknown`.
+So a column with a date goes in as it is, wherever you hand roles to Grant: in `grant.with`, in what an adapter answers, and in `give`. What comes out of Grant, such as in `grant.diagnostics`, is always the number.
+
+**What goes over the network has to be the number.** JSON makes a text of a `Date`, and a text is an end that nobody can read. Then none of the rights of this person are loaded, and every answer is `unknown`. So a server that answers with roles sends `until?.getTime() ?? null`. `HeldOf` is what you write down, and there `until` is a number for the same reason.
+
+`null` is the way of a database to say that there is no end, and Grant takes it for that.
 
 One mistake gets through: `JSON.stringify` makes `null` out of `NaN`. A server that computes an end from a date that it could not read, and sends that as JSON, gives the role for ever. So let the database say when a role ends, and do not compute it on the way.
 

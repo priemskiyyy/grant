@@ -535,5 +535,5 @@ A screen: `createTestGrant(resources, { who: { id: "cleo" } })`. The `who` is th
 - **A `select` with a few columns, and then the 500 with `bad object`.** Load the columns in `needs`, or the whole row.
 - **An empty list while the rights are loading.** `where()` throws `not loaded` for that. Do not catch it: wait for the rights.
 - **`Property 'ticket' does not exist on type 'Rights<NothingRegistered>'`.** `declare module "@priemskiyyy/grant-react"` with `Register` is missing in this program.
-- **Text for a moment.** `until` and everything with `gte` and `lte` are numbers, in milliseconds.
+- **Text for a moment.** `until` is a `Date` or the milliseconds, and JSON makes a text of a `Date`, so a server sends the milliseconds. Everything with `gte` and `lte` is a number.
 - **A role in the database that is a typing mistake.** The type of the column is `HeldOf<typeof resources>["role"]`.

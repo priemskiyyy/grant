@@ -170,7 +170,14 @@ export const helds: fc.Arbitrary<Held> = fc.record(
       custom,
     ),
     on: place,
-    until: fc.constantFrom(1, NOW, NOW + 1, null),
+    until: fc.constantFrom(
+      1,
+      NOW,
+      NOW + 1,
+      null,
+      new Date(NOW),
+      new Date(NOW + 1),
+    ),
   },
   { requiredKeys: ["role", "on"] },
 );

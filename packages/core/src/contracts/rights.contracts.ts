@@ -123,6 +123,23 @@ held.push({ role: "lead", on: { type: "planet", id: "1" } });
 // @ts-expect-error a `Date` does not survive JSON
 held.push({ role: "lead", on: "everywhere", until: new Date(0) });
 
+// It never leaves this process, so it may be a date here.
+grant.with({
+  who,
+  held: [{ role: "lead", on: "everywhere", until: new Date(0) }],
+});
+
+grant.with({
+  who,
+  // @ts-expect-error a text is no moment, as JSON makes it of a `Date`
+  held: [{ role: "lead", on: "everywhere", until: "2027-01-01" }],
+});
+
+rights.channel.give("lead", "everywhere", { until: new Date(0) });
+
+/** What comes out is a number, whatever went in. */
+export const end: number | undefined = grant.diagnostics.get().held[0]?.until;
+
 // @ts-expect-error everybody is `anyone` already
 held.push({ role: "anyone", on: "everywhere" });
 

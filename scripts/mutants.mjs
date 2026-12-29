@@ -497,7 +497,7 @@ export const mutants = [
   },
   {
     name: "an end that is no number is before every other one",
-    file: `${core}/rights/give.ts`,
+    file: `${core}/utils/readMoment.ts`,
     before: "  return NaN;",
     after: "  return 0;",
   },
@@ -1443,6 +1443,18 @@ export const mutants = [
     file: `${core}/living/readHeld.ts`,
     before: "held.until === undefined || held.until === null",
     after: "held.until === undefined",
+  },
+  {
+    name: "an end that is a date is refused",
+    file: `${core}/utils/readMoment.ts`,
+    before: "return moment.getTime();",
+    after: "return NaN;",
+  },
+  {
+    name: "an end that nobody can read never comes",
+    file: `${core}/utils/readMoment.ts`,
+    before: "return NaN;",
+    after: "return Infinity;",
   },
   {
     name: "a mistake in a listener goes past onError",

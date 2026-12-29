@@ -3,6 +3,7 @@ import type { Held } from "src/types/Held";
 import type { Kept } from "src/types/Kept";
 import { isRecord } from "src/utils/isRecord";
 import { isString } from "src/utils/isString";
+import { readMoment } from "src/utils/readMoment";
 
 const readRole = (role: unknown, at: string): Held["role"] => {
   if (isString(role)) {
@@ -39,12 +40,14 @@ const readPlace = (on: unknown, at: string): Held["on"] => {
 };
 
 const readEnd = (until: unknown, at: string): number => {
-  if (typeof until === "number" && !Number.isNaN(until)) {
-    return until;
+  const end = readMoment(until);
+
+  if (!Number.isNaN(end)) {
+    return end;
   }
 
   return refuseRights(
-    `\`until\` of ${at} is no number. Give the moment in milliseconds, and null for a role that does not end.`,
+    `\`until\` of ${at} is no moment. Give a \`Date\` or the milliseconds, and null for a role that does not end. JSON makes a text of a \`Date\`, so send the milliseconds.`,
   );
 };
 

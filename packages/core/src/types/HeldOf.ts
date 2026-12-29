@@ -6,7 +6,7 @@ import type { RoleNames } from "src/types/RoleNames";
 import type { Spelled } from "src/types/Spelled";
 
 /**
- * One role that somebody has, with the names of your app. Use it where you write one down, so that a typing mistake does not reach the database.
+ * One role that somebody has, with the names of your app. Use it where you write one down, so that a typing mistake does not reach the database. There, `until` is a moment in milliseconds.
  *
  * @example
  * ```ts

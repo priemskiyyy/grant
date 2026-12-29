@@ -10,6 +10,7 @@ import type { Held } from "src/types/Held";
 import type { Person } from "src/types/Person";
 import type { Place } from "src/types/Place";
 import type { Plan } from "src/types/Plan";
+import { readMoment } from "src/utils/readMoment";
 
 type Options = {
   plan: Plan;
@@ -33,17 +34,13 @@ const readPlace = (type: string, on: object | "everywhere"): Place => {
 const listParents = ({ ways }: Plan) =>
   [...ways.values()].flat().map(({ field }) => field);
 
-/** Nothing at all is for ever, and whatever is no number is later than every end. */
+/** Nothing at all is for ever, and whatever is no moment is later than every end. */
 const readEnd = (until: unknown) => {
   if (until === undefined || until === null) {
     return Infinity;
   }
 
-  if (typeof until === "number") {
-    return until;
-  }
-
-  return NaN;
+  return readMoment(until);
 };
 
 /** Whether somebody would give more than they have, or for longer. */

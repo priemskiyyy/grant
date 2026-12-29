@@ -134,12 +134,20 @@ test("nothing for longer than I have it", () => {
   expect(guest.give("viewer", plans, { until: NaN })).toMatchObject({
     because: "longer than yours",
   });
+  expect(guest.give("viewer", plans, { until: new Date(500) })).toEqual({
+    status: "yes",
+  });
+  expect(guest.give("viewer", plans, { until: new Date(501) })).toEqual({
+    status: "no",
+    because: "longer than yours",
+    until: 500,
+  });
   expect(
     as({ role: "editor", on: "everywhere", until: 100 }).give("viewer", plans),
   ).toMatchObject({ because: "more than yours" });
 });
 
-test.each([null, "", [], false, "500", new Date(0)])(
+test.each([null, "", [], false, "500", new Date(NaN)])(
   "%j is no moment, and no way around the end of a role",
   (until) => {
     const guest = as({ role: "editor", on: "everywhere", until: 500 });

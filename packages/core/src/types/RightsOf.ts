@@ -52,6 +52,6 @@ export type RightsOf<Rules extends Resources, Type extends keyof Rules> = Asks<
   give: (
     role: Spelled<RoleNamesOn<Rules, Type>> | CustomRole<ActionNames<Rules>>,
     on: RowOf<Rules[Type]> | "everywhere",
-    options?: { until?: number | null },
+    options?: { until?: number | Date | null },
   ) => Give<FieldOf<RowOf<Rules[Type]>>>;
 };

@@ -163,6 +163,14 @@ describe("what comes from outside", () => {
         held: [{ role: "a", on: "everywhere", until: NaN }],
       },
     ],
+    [
+      "an end that is a broken date",
+      {
+        revision: 1,
+        who: null,
+        held: [{ role: "a", on: "everywhere", until: new Date("soon") }],
+      },
+    ],
   ];
 
   const ask = (answer: unknown) => {
@@ -207,6 +215,36 @@ describe("what comes from outside", () => {
     expect(other.rights.folder.rename.why(FOLDER)).toEqual(
       one.rights.folder.rename.why(FOLDER),
     );
+  });
+
+  test("an end that is a date is the same moment as its milliseconds", async () => {
+    const end = new Date(1000);
+
+    const grant = create({
+      load: async () => ({
+        revision: 1,
+        who: { id: "ada" },
+        held: [{ role: "editor", on: "everywhere", until: end }],
+      }),
+    });
+
+    await grant.start({ who: "ada" });
+
+    expect(grant.diagnostics.get().held).toEqual([
+      { role: "editor", on: "everywhere", until: 1000 },
+    ]);
+
+    // Whoever changes the date afterwards changes no right.
+    end.setTime(5000);
+    expect(grant.rights.get().folder.rename(FOLDER)).toEqual({
+      status: "yes",
+    });
+
+    vi.advanceTimersByTime(1000);
+
+    expect(grant.rights.get().folder.rename(FOLDER)).toMatchObject({
+      because: "role",
+    });
   });
 
   test("what is changed afterwards changes no right", () => {

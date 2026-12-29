@@ -12,6 +12,7 @@ import { createRows } from "src/testing/createRows";
 import { stress } from "src/testing/stress";
 import { holds } from "src/trees/holds";
 import type { Held } from "src/types/Held";
+import type { HeldOf } from "src/types/HeldOf";
 import type { TestPerson } from "src/types/TestPerson";
 import { expect, test } from "vitest";
 
@@ -426,7 +427,11 @@ test("attackFields finds a route that forgot `pick`", async () => {
 /** What people write by hand, with a table of roles. Each of them is right for whoever has one role. */
 const HOMEMADE: {
   mistake: string;
-  may: (held: Held[], action: string, row: Ticket) => boolean;
+  may: (
+    held: HeldOf<typeof resources>[],
+    action: string,
+    row: Ticket,
+  ) => boolean;
   attack: string[];
   attackList: string[];
   /** One line of the shortest history. */
@@ -496,7 +501,7 @@ test.each(HOMEMADE)(
       rows: [mine],
     };
 
-    const roles = new Map<string, Held[]>();
+    const roles = new Map<string, HeldOf<typeof resources>[]>();
 
     expect({
       attack: await attack({

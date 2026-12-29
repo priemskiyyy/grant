@@ -1,4 +1,4 @@
-import type { Held } from "src/types/Held";
+import type { Kept } from "src/types/Kept";
 import type { HeldOf } from "src/types/HeldOf";
 import type { Resources } from "src/types/Resources";
 import type { WhoOf } from "src/types/WhoOf";
@@ -9,6 +9,6 @@ export type TestPerson<Rules extends Resources = Resources> = {
   loaded: {
     who: WhoOf<Rules> | null;
     // For rules that nobody knows here, a role is any text.
-    held: string extends keyof Rules ? Held[] : HeldOf<Rules>[];
+    held: string extends keyof Rules ? Kept[] : HeldOf<Rules>[];
   };
 };
