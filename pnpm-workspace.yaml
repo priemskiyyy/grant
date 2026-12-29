@@ -1,0 +1,22 @@
+packages:
+  - packages/*
+  - tools/*
+  - tests/*
+  - examples/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+# pnpm changes this one when CI is set, and then installs again in the middle of a check.
+enableGlobalVirtualStore: false
+
+allowBuilds:
+  esbuild: true
+  sharp: false
+  workerd: true
+
+# The one that belongs to the Solid of the tests, and no Solid with the known hole in what it writes into a page.
+overrides:
+  babel-preset-solid@1: 1.9.15
+  seroval@1: ^1.6.8
