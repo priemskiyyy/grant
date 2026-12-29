@@ -2,6 +2,8 @@ import { resource } from "src/rules/resource";
 import { resources } from "src/stories/inbox.fixture";
 import { compareLocks } from "src/testing/compareLocks";
 import { createLock } from "src/testing/createLock";
+import { findPlan } from "src/testing/internal/findPlan";
+import { writeResource } from "src/testing/internal/writeResource";
 import { expect, test } from "vitest";
 
 type Doc = { id: string; team: string; state: "open" | "done"; note: string };
@@ -59,6 +61,16 @@ test("a place that is only a share from now on is a line in the review", () => {
       after: ["team is its id, shared"],
     },
   ]);
+});
+
+test("a share is still one when `plant` writes the rules back", () => {
+  const rules = {
+    doc: of({ can: ["read"], roles: {}, inside: { team: { shared: "team" } } }),
+  };
+
+  expect(createLock({ doc: writeResource(findPlan(rules, "doc")) })).toEqual(
+    createLock(rules),
+  );
 });
 
 test("what changed, and whether somebody may do more", () => {

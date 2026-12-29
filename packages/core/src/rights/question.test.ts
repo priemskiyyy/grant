@@ -1,5 +1,6 @@
 import { Grant } from "src/Grant";
 import { question } from "src/rights/question";
+import { resource } from "src/rules/resource";
 import { acme, resources } from "src/stories/inbox.fixture";
 import { expect, expectTypeOf, test } from "vitest";
 
@@ -36,4 +37,20 @@ test("something that has no rights has no questions", () => {
   expect(
     question({ workspace: { read: () => {} } }, "workspace.read"),
   ).toBeNull();
+});
+
+test("a role on a folder works on what is shared with the folder, and on nothing else", () => {
+  const doc = resource<{ id: string; guest: string }>()({
+    can: ["read"],
+    roles: { reader: ["read"] },
+    inside: { folder: { shared: "guest" } },
+  });
+
+  const { read } = new Grant({ resources: { doc } }).with({
+    who: { id: "ada" },
+    held: [{ role: "reader", on: { type: "folder", id: "f1" } }],
+  }).doc;
+
+  expect(read({ id: "d1", guest: "f1" })).toEqual({ status: "yes" });
+  expect(read({ id: "d2", guest: "f2" })).toMatchObject({ because: "role" });
 });
