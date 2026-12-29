@@ -67,6 +67,20 @@ test("what changed on the server is there when it is over", async () => {
   expect(grant.diagnostics.get().held).toEqual([]);
 });
 
+test("whoever chooses twice before the server answers sees the second one", async () => {
+  const { grant, preview, server, settle } = createOffice();
+
+  await grant.start({ who: "ada" });
+  server.pause();
+  preview.see({ role: "viewer", on: "everywhere" });
+  await settle();
+  preview.see();
+  server.resume();
+  await settle();
+
+  expect(grant.diagnostics.get().held).toEqual([]);
+});
+
 test("a server that does not answer stays one that does not answer", async () => {
   const { grant, preview, server, settle } = createOffice();
 
