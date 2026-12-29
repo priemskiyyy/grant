@@ -6,32 +6,29 @@ description: "Yes, no with a reason, or unknown. What each reason means, how to 
 # The answers
 
 ```ts
-import type { Decision } from "@priemskiyyy/grant";
-import { match } from "ts-pattern";
+// src/web/explain.ts
+import { createExplain } from "@priemskiyyy/grant";
+import type { resources } from "src/resources";
 
-export const explain = (decision: Decision<"closed" | "locked">) =>
-  match(decision)
-    .with({ status: "yes" }, () => "")
-    .with({ status: "unknown", because: "rights" }, () => "One moment")
-    .with(
-      { status: "unknown", because: "fields" },
-      ({ fields }) => `Nobody loaded ${fields.join(" and ")}`,
-    )
-    .with(
-      { status: "no", because: "role" },
-      ({ needs }) => `Only for ${needs.join(" or ")}`,
-    )
-    .with({ status: "no", because: "row" }, () => "This one is not yours")
-    .with(
-      { status: "no", because: "field" },
-      ({ fields }) => `Not ${fields.join(" and ")}`,
-    )
-    .with({ because: "never", rule: "closed" }, () => "It is closed")
-    .with({ because: "never", rule: "locked" }, () => "It is locked")
-    .exhaustive();
+export const explain = createExplain<typeof resources>({
+  rights: () => "One moment",
+  fields: ({ fields }) => `Nobody loaded ${fields.join(" and ")}`,
+  role: ({ needs }) => `Only for ${needs.join(" or ")}`,
+  row: () => "This one is not yours",
+  field: ({ fields }) => `Not ${fields.join(" and ")}`,
+  never: {
+    closed: () => "It is closed",
+    open: () => "Close it first",
+    locked: () => "It is locked",
+  },
+});
 ```
 
-`rule` has the names of your rules for this action. When somebody adds a `never`, this does not compile until there are words for it.
+`explain(rights.ticket.close(ticket))` is a sentence for people, for the answer of every action. For a yes it is the empty text, because there is nothing to explain. A button of yours that takes any of these answers asks for a `DecisionOf<typeof resources>`.
+
+There is one word for each `because`, and one for each name under `never`. When somebody adds a `never`, this does not compile until there are words for it. Each is a function that is asked every time, so with `() => t("closed")` it speaks the language of now.
+
+Where a yes, a no and an unknown are drawn differently, `match` over the answer does it, [as on a screen](./screen.md).
 
 | Answer              | Means                                                                   | On a screen            | On a server |
 | ------------------- | ----------------------------------------------------------------------- | ---------------------- | ----------- |

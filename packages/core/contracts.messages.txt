@@ -58,6 +58,16 @@ src/contracts/rights.contracts.ts
       Type '"row"' is not assignable to type '"never"'.
   there is no such action
     TS2339 Property 'fly' does not exist on type 'RightsOf<{ workspace: Resource<Workspace, Person, "invite" | "leave" |  ... e: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }, "conversation">'.
+  nobody has words for the rule `own`
+    TS2741 Property 'own' is missing in type '{ last: () => string; done: () => string; deleted: () => string; open: () = ... red in type '{ own: () => string; last: () => string; done: () => string; open: () => string; deleted: () => string; }'.
+  nobody has words for somebody without a role
+    TS2345 Argument of type '{ never: { last: () => string; done: () => string; deleted: () => string; open: () => string ... readonly approve: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }>>'.
+      Property 'role' is missing in type '{ never: { last: () => string; done: () => string; deleted: () => string;  ... readonly approve: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }>>'.
+  a rule that is nowhere in the code
+    TS2353 Object literal may only specify known properties, and 'dnoe' does not exist in type '{ own: () => string; last: () => string; done: () => string; open: () => string; deleted: () => string; }'.
+  what `give` says has reasons of its own
+    TS2345 Argument of type 'Give<FieldOf<Channel>>' is not assignable to parameter of type 'DecisionOf<{ workspace: Reso ...  readonly approve: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }>'.
+      Property 'rule' is missing in type '{ status: "no"; because: "more than yours"; actions: string[]; }' but required in type '{ status: "no"; because: "never"; rule: "deleted" | "done" | "last" | "open" | "own"; }'.
 src/contracts/rules.contracts.ts
   an unknown action in a role
     TS2322 Type '"write"' is not assignable to type '"read"'.

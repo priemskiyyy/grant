@@ -44,11 +44,11 @@ rights.folder.delete(folder); // { status: "no", because: "never", rule: "locked
 rights.folder.read({ ...folder, team: "t2" }); // { status: "no", because: "role", needs: ["viewer", "editor"] }
 ```
 
-| Entry                        | What is in it                                                                                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@priemskiyyy/grant`         | `resource`, `me` and `my` for the rules, `Grant` for the answers, `every` and `some` to join them, `select` to follow one, `admit` for a server |
-| `@priemskiyyy/grant/testing` | `matrix`, `attack`, `attackList`, `attackFields`, `attackGive`, `plant`, `stress`, `createLock` and `testAdapter`                               |
-| `@priemskiyyy/grant/mock`    | `createTestGrant` and `createMockAdapter`, for a screen in every state                                                                          |
+| Entry                        | What is in it                                                                                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@priemskiyyy/grant`         | `resource`, `me` and `my` for the rules, `Grant` for the answers, `every` and `some` to join them, `select` to follow one, `createExplain` to say why not, `admit` for a server |
+| `@priemskiyyy/grant/testing` | `matrix`, `attack`, `attackList`, `attackFields`, `attackGive`, `plant`, `stress`, `createLock` and `testAdapter`                                                               |
+| `@priemskiyyy/grant/mock`    | `createTestGrant` and `createMockAdapter`, for a screen in every state                                                                                                          |
 
 There are packages for servers, [Hono](https://github.com/priemskiyyy/grant/tree/main/packages/hono), [oRPC](https://github.com/priemskiyyy/grant/tree/main/packages/orpc) and [Effect](https://github.com/priemskiyyy/grant/tree/main/packages/effect), and for the database, [Drizzle](https://github.com/priemskiyyy/grant/tree/main/packages/drizzle). There are some for screens, [React and React Native](https://github.com/priemskiyyy/grant/tree/main/packages/react), [Vue](https://github.com/priemskiyyy/grant/tree/main/packages/vue), [Solid](https://github.com/priemskiyyy/grant/tree/main/packages/solid) and [Svelte](https://github.com/priemskiyyy/grant/tree/main/packages/svelte), and there is [a command](https://github.com/priemskiyyy/grant/tree/main/packages/cli). The [documentation](https://github.com/priemskiyyy/grant/blob/main/docs/index.md) starts with the rules.
 

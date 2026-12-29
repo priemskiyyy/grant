@@ -1,6 +1,7 @@
 import { Grant } from "src/Grant";
 import { createTestGrant } from "src/mock/createTestGrant";
 import { select } from "src/living/select";
+import { createExplain } from "src/rights/createExplain";
 import { every } from "src/rights/every";
 import { question } from "src/rights/question";
 import { resource } from "src/rules/resource";
@@ -8,6 +9,7 @@ import { resources } from "src/stories/inbox.fixture";
 import type { Conversation } from "src/stories/inbox.fixture";
 import { matrix } from "src/testing/matrix";
 import type { Decision } from "src/types/Decision";
+import type { DecisionOf } from "src/types/DecisionOf";
 import type { HeldOf } from "src/types/HeldOf";
 import { match } from "ts-pattern";
 
@@ -214,3 +216,61 @@ export const heard = new Grant({
   // What a reporter gives back is nobody's business, and it may take its time.
   onError: async (error) => `${error}`,
 });
+
+const reasons = {
+  rights: () => "One moment",
+  fields: ({ fields }: { fields: string[] }) => fields.join(),
+  row: () => "Not yours",
+  field: ({ fields }: { fields: string[] }) => fields.join(),
+};
+
+const never = {
+  last: () => "Somebody has to stay",
+  done: () => "It is done",
+  deleted: () => "It is gone",
+  open: () => "Finish it first",
+  own: () => "Not your own",
+};
+
+const say = createExplain<typeof resources>({
+  ...reasons,
+  role: ({ needs }) => {
+    const [name]: ("owner" | "admin" | "lead" | "member")[] = needs;
+
+    return `Only for ${name}`;
+  },
+  never,
+});
+
+/** One of any action, for a button of your own. */
+const anyReason: DecisionOf<typeof resources> =
+  rights.conversation.reply(conversation);
+
+/** The answer of every action fits, also of one that nothing forbids. */
+export const said: string[] = [
+  say(rights.conversation.reply(conversation)),
+  say(rights.workspace.read(row)),
+  say(anyReason),
+];
+
+const { own: _, ...others } = never;
+
+createExplain<typeof resources>({
+  ...reasons,
+  role: () => "",
+  // @ts-expect-error nobody has words for the rule `own`
+  never: others,
+});
+
+// @ts-expect-error nobody has words for somebody without a role
+createExplain<typeof resources>({ ...reasons, never });
+
+createExplain<typeof resources>({
+  ...reasons,
+  role: () => "",
+  // @ts-expect-error a rule that is nowhere in the code
+  never: { ...never, dnoe: () => "" },
+});
+
+// @ts-expect-error what `give` says has reasons of its own
+say(rights.channel.give("lead", "everywhere"));

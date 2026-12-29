@@ -13,6 +13,7 @@ sources:
   - src/types/Held.ts
   - src/Grant.ts
   - src/rights/admit.ts
+  - src/rights/createExplain.ts
   - src/testing/attack.ts
   - src/testing/attackGive.ts
   - src/testing/stress.ts
@@ -87,7 +88,7 @@ A condition is a value, `me`, `my("fact")`, `{ not }`, `{ in: [] }`, `{ gte, lte
 1. Add it to `can`. `"everything"` has it now. Is that right for each of those roles?
 2. Go through **every other role**, and write down yes, no or a condition. What you leave out is no.
 3. Is there a state in which nobody may do it? That is a `never`.
-4. Where the project has a `matrix` or a `match` over `rule`, TypeScript asks for the new line. Fill it with what was decided, and not with what the code gives.
+4. Where the project has a `matrix`, a `createExplain` or a `match` over `rule`, TypeScript asks for the new line. Fill it with what was decided, and not with what the code gives.
 5. Run `pnpm exec grant lock` when there is a `grant.lock.json`. The review reads the new lines. Do not start such a file unasked.
 6. Add the route, and add the action to the `attack` in the same change.
 
@@ -178,6 +179,8 @@ export const Reply = ({ ticket }: { ticket: Ticket }) => {
     .exhaustive();
 };
 ```
+
+Never write a sentence next to one button. The words for every reason are in one place, made with `createExplain<typeof resources>({ rights, fields, role, row, field, never })`, mostly in `src/web/explain.ts`. A new `never` asks for its words there, and `explain(decision)` gives them.
 
 After an `await`, ask again: `grant.rights.get().ticket.reply(ticket)` with `useGrant()`.
 

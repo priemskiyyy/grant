@@ -1457,6 +1457,19 @@ export const mutants = [
     after: "return Infinity;",
   },
   {
+    name: "a bug of the app is explained as a field that is locked",
+    file: `${core}/rights/createExplain.ts`,
+    before: "return words[decision.because](decision);",
+    after: "return words.field(decision);",
+  },
+  {
+    name: "a rule without words compiles",
+    file: `${core}/types/Words.ts`,
+    before: "[Name in Rule]: () => string",
+    after: "[Name in Rule]?: () => string",
+    isAboutTypes: true,
+  },
+  {
     name: "a mistake in a listener goes past onError",
     file: `${core}/living/createIsolate.ts`,
     before: "guard(() => onError(error), rethrow)",

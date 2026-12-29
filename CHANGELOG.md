@@ -7,6 +7,7 @@ All packages have one version.
 ### @priemskiyyy/grant
 
 - `until` may be a `Date` as well, wherever you hand roles to Grant: in `held` of `with`, `start` and an adapter, and in `give`. What comes out stays a number, and so do JSON and `HeldOf`.
+- `createExplain` makes the function that says to people why not. It asks for a sentence for each `because` and for each name under `never`, and does not compile without one of them. `DecisionOf<typeof resources>` is the type of what it takes, for a button that says why not.
 
 What may not compile any more:
 
