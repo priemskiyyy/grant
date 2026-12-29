@@ -1,0 +1,61 @@
+{
+  "name": "@priemskiyyy/grant-cli",
+  "version": "0.1.0",
+  "description": "The grant command: why somebody may not, what every role may do, and an attack on your own server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/grant.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/grant/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/grant",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "grant": "./bin/grant.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "authorization",
+    "permissions",
+    "rbac",
+    "access-control",
+    "cli",
+    "testing",
+    "stress-testing",
+    "grant"
+  ],
+  "peerDependencies": {
+    "@priemskiyyy/grant": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/grant": "workspace:*"
+  }
+}
