@@ -1,5 +1,5 @@
 import { Grant, resource } from "@priemskiyyy/grant";
-import type { Adapter, Held } from "@priemskiyyy/grant";
+import type { Adapter, Kept } from "@priemskiyyy/grant";
 import { createPreview } from "src/createPreview";
 import { createRecorder } from "src/createRecorder";
 import { mountDevtools } from "src/dom/mountDevtools";
@@ -14,7 +14,11 @@ const preview = createPreview(adapter);
 
 // It stands where the real one stood.
 expectTypeOf(preview.adapter).toEqualTypeOf<Adapter<typeof resources>>();
-expectTypeOf(preview.seen.get()).toEqualTypeOf<Held[] | null>();
+
+type End = number | null | undefined;
+
+// No end that comes out is a `Date`.
+expectTypeOf(preview.seen.get()?.[0]?.until).toEqualTypeOf<End>();
 
 export const grant = new Grant({ resources, adapter: preview.adapter });
 
@@ -37,6 +41,17 @@ createRecorder({ grant, preview: null });
 const recorder = createRecorder({ grant, preview });
 
 expectTypeOf(mountDevtools({ recorder })).toEqualTypeOf<() => void>();
+
+const { roles, seen, changes } = recorder.get();
+
+expectTypeOf(roles[0]?.held).toEqualTypeOf<Kept | undefined>();
+expectTypeOf(seen?.[0]?.until).toEqualTypeOf<End>();
+
+for (const change of changes) {
+  if (change.type === "given" || change.type === "taken") {
+    expectTypeOf(change.held).toEqualTypeOf<Kept>();
+  }
+}
 
 const other = new Grant({
   resources: {

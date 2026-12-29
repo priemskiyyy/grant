@@ -1,6 +1,6 @@
-import type { Held, Resources } from "@priemskiyyy/grant";
-import type { Adapter } from "@priemskiyyy/grant";
+import type { Adapter, Resources } from "@priemskiyyy/grant";
 import type { Preview } from "src/types/Preview";
+import type { Seen } from "src/types/Seen";
 import { createListeners } from "src/utils/createListeners";
 
 /**
@@ -22,10 +22,10 @@ export const createPreview = <Rules extends Resources = Resources>(
 ): Preview<Rules> => {
   const listeners = createListeners();
 
-  let seen: Held[] | null = null;
+  let seen: Seen[] | null = null;
   let switches = 0;
 
-  const show = (next: Held[] | null) => {
+  const show = (next: Seen[] | null) => {
     seen = next;
     switches += 1;
     listeners.tell();
