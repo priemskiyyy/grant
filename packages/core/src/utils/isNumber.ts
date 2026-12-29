@@ -1,0 +1,3 @@
+/** A number that a database can compare. */
+export const isNumber = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value);
