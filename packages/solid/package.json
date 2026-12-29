@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/grant-solid",
+  "version": "0.1.0",
+  "description": "Solid primitives for Grant: a button that knows whether, and why not.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/grant.git",
+    "directory": "packages/solid"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/grant/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/grant",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "authorization",
+    "permissions",
+    "rbac",
+    "access-control",
+    "solid",
+    "solid-js",
+    "signals",
+    "typescript",
+    "grant"
+  ],
+  "peerDependencies": {
+    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "solid-js": ">=1.8.0 <2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/grant": "workspace:*",
+    "@solidjs/testing-library": "0.8.10",
+    "solid-js": "1.9.15"
+  }
+}
