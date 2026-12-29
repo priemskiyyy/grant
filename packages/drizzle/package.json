@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/grant-drizzle",
+  "version": "0.1.0",
+  "description": "The rows that somebody may see, as a Drizzle query: the rules of Grant for Postgres, SQLite and D1.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/grant.git",
+    "directory": "packages/drizzle"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/grant/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/grant",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "authorization",
+    "permissions",
+    "row-level-security",
+    "drizzle",
+    "drizzle-orm",
+    "postgres",
+    "sqlite",
+    "cloudflare-d1",
+    "grant"
+  ],
+  "peerDependencies": {
+    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "drizzle-orm": ">=0.44.0 <1 || >=1.0.0-rc.5 <2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/grant": "workspace:*",
+    "@types/pg": "8.23.1",
+    "drizzle-orm": "0.45.4",
+    "drizzle-orm-1": "npm:drizzle-orm@1.0.0-rc.6",
+    "miniflare": "5.20261217.1",
+    "pg": "8.23.1",
+    "postgres": "4.3.0"
+  }
+}
