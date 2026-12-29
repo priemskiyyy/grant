@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`every answer is told, with ids and without content 1`] = `
+[
+  {
+    "action": "folder.rename",
+    "decision": {
+      "status": "yes",
+    },
+    "on": "f",
+    "who": "ada",
+  },
+  {
+    "action": "folder.rename",
+    "decision": {
+      "status": "yes",
+    },
+    "on": null,
+    "who": "ada",
+  },
+  {
+    "action": "folder.read",
+    "decision": {
+      "because": "rights",
+      "status": "unknown",
+    },
+    "on": "f",
+    "who": null,
+  },
+]
+`;
+
+exports[`what comes from outside > what it says about each of them 1`] = `
+{
+  "a built role without actions": {
+    "error": [GrantError: Grant: the role of held[0] is neither a name nor { name, can } with a list of actions.],
+    "status": "unavailable",
+  },
+  "a fact that is an object": {
+    "error": [GrantError: Grant: the fact "team" is neither text, a number, true, false, nor a list of them. Give a moment as a number.],
+    "status": "unavailable",
+  },
+  "a list of facts with a hole in it": {
+    "error": [GrantError: Grant: the fact "teams" is neither text, a number, true, false, nor a list of them. Give a moment as a number.],
+    "status": "unavailable",
+  },
+  "a list of facts with an object in it": {
+    "error": [GrantError: Grant: the fact "teams" is neither text, a number, true, false, nor a list of them. Give a moment as a number.],
+    "status": "unavailable",
+  },
+  "a place without an id": {
+    "error": [GrantError: Grant: \`on\` of held[0] is neither "everywhere" nor { type, id } with text in both.],
+    "status": "unavailable",
+  },
+  "a revision as text": {
+    "error": [GrantError: Grant: the adapter answered without a \`revision\`, so nobody can tell an old answer from a new one.],
+    "status": "unavailable",
+  },
+  "a revision that is no number": {
+    "error": [GrantError: Grant: the adapter answered without a \`revision\`, so nobody can tell an old answer from a new one.],
+    "status": "unavailable",
+  },
+  "a role that is a number": {
+    "error": [GrantError: Grant: the role of held[0] is neither a name nor { name, can } with a list of actions.],
+    "status": "unavailable",
+  },
+  "a role with another word for everywhere": {
+    "error": [GrantError: Grant: \`on\` of held[0] is neither "everywhere" nor { type, id } with text in both.],
+    "status": "unavailable",
+  },
+  "a role without a place": {
+    "error": [GrantError: Grant: \`on\` of held[0] is neither "everywhere" nor { type, id } with text in both.],
+    "status": "unavailable",
+  },
+  "an end that is a text": {
+    "error": [GrantError: Grant: \`until\` of held[0] is no number. Give the moment in milliseconds, and null for a role that does not end.],
+    "status": "unavailable",
+  },
+  "an end that is no number": {
+    "error": [GrantError: Grant: \`until\` of held[0] is no number. Give the moment in milliseconds, and null for a role that does not end.],
+    "status": "unavailable",
+  },
+  "no list": {
+    "error": [GrantError: Grant: rights are { who, held }, and \`held\` is a list.],
+    "status": "unavailable",
+  },
+  "no revision": {
+    "error": [GrantError: Grant: the adapter answered without a \`revision\`, so nobody can tell an old answer from a new one.],
+    "status": "unavailable",
+  },
+  "nobody": {
+    "error": [GrantError: Grant: \`who\` has no \`id\`. Give { id } with the facts that your rules look at, or null for a guest.],
+    "status": "unavailable",
+  },
+  "nothing": {
+    "error": [GrantError: Grant: the adapter answered without a \`revision\`, so nobody can tell an old answer from a new one.],
+    "status": "unavailable",
+  },
+  "somebody with an empty id": {
+    "error": [GrantError: Grant: \`who\` has no \`id\`. Give { id } with the facts that your rules look at, or null for a guest.],
+    "status": "unavailable",
+  },
+  "somebody without an id": {
+    "error": [GrantError: Grant: \`who\` has no \`id\`. Give { id } with the facts that your rules look at, or null for a guest.],
+    "status": "unavailable",
+  },
+  "something else in the list": {
+    "error": [GrantError: Grant: held[0] is no object with \`role\` and \`on\`.],
+    "status": "unavailable",
+  },
+}
+`;
