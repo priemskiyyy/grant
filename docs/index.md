@@ -7,7 +7,7 @@ description: "Who may do what, and why not: rules written once as data, and aske
 
 **Who may do what, and why not.** The rules are written once, as data. The server, the query of a list and the button ask the same ones, so they cannot disagree. A "no" comes with its reason.
 
-> Not published yet, and not seen on a real phone. [What was checked](./verification.md).
+> This is the first version, and nobody has seen it on a real phone yet. [What was checked](./verification.md).
 
 ```ts
 import { Grant, me, resource } from "@priemskiyyy/grant";

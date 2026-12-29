@@ -11,8 +11,6 @@ Four files: the rules, a server, a button and a test that tries to get in.
 pnpm add @priemskiyyy/grant @priemskiyyy/grant-hono hono
 ```
 
-It is not on npm yet.
-
 ## 1. The rules
 
 ```ts
