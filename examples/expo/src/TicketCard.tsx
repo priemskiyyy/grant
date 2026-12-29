@@ -1,6 +1,7 @@
-import type { Decision } from "@priemskiyyy/grant";
+import type { DecisionOf } from "@priemskiyyy/grant";
 import { useRights } from "@priemskiyyy/grant-react";
 import { Button, StyleSheet, Text, View } from "react-native";
+import type { resources } from "src/resources";
 import type { Ticket } from "src/types/Ticket";
 import { explain } from "src/web/explain";
 
@@ -15,7 +16,7 @@ type TicketCardProps = { ticket: Ticket };
 /** What this person may do with one ticket, and why not. The buttons do nothing else, because this app is about the buttons. */
 export const TicketCard = ({ ticket }: TicketCardProps) => {
   const decisions = useRights(
-    (rights): { [name: string]: Decision<"closed" | "open"> } => ({
+    (rights): { [name: string]: DecisionOf<typeof resources> } => ({
       Reply: rights.ticket.reply(ticket),
       Close: rights.ticket.close(ticket),
       Delete: rights.ticket.delete(ticket),

@@ -1,9 +1,10 @@
-import type { Decision } from "@priemskiyyy/grant";
+import type { DecisionOf } from "@priemskiyyy/grant";
+import type { resources } from "src/resources";
 import { explain } from "src/web/explain";
 import { showProblem } from "src/web/showProblem";
 
 type AskButtonProps = {
-  decision: Decision<"closed" | "open" | "locked">;
+  decision: DecisionOf<typeof resources>;
   onPress: () => Promise<unknown>;
   children: string;
 };
