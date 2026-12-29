@@ -1,0 +1,29 @@
+name: Bug report
+description: Grant says yes, no or unknown, and should not.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Somebody gets in who may not? That is a vulnerability, and does not belong here. SECURITY.md says where it goes.
+  - type: textarea
+    id: rules
+    attributes:
+      label: Which rules?
+      description: The one resource that it is about, without names and texts of real people.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What did it answer, and what did you expect?
+      description: What `describeWhy(rights.ticket.reply.why(ticket))` prints, or the SQL of a list.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where?
+      description: The versions of Grant and of Node, React Native, the browser or the database. For a phone, say whether it was a real one.
+    validations:
+      required: true
