@@ -2,17 +2,60 @@
 
 All packages have one version.
 
-## Unreleased
+## @priemskiyyy/grant 0.2.0 - 2026-12-30
 
-### @priemskiyyy/grant
-
-- `until` may be a `Date` as well, wherever you hand roles to Grant: in `held` of `with`, `start` and an adapter, and in `give`. What comes out stays a number, and so do JSON and `HeldOf`.
+- **Breaking:** `until` of the type `Held` is `number | Date | null`, and was `number | null`. Code of yours that reads it out of a `Held` may not compile any more. What Grant hands out has the type `Kept`, where `until` is a number or is not there, so take that type for it. Where you read a `Held` of your own, ask for `until instanceof Date` first and take `until.getTime()`. Nothing changes in your database or in what goes over the wire.
+- `until` may be a `Date` as well, wherever you hand roles to Grant: in `held` of `with`, `start` and an adapter, and in `give`. What comes out stays a number, and so do JSON and `HeldOf`. JSON makes a text of a `Date`, and a text is refused, so a server still sends the milliseconds.
 - `createExplain` makes the function that says to people why not. It asks for a sentence for each `because` and for each name under `never`, and does not compile without one of them. `DecisionOf<typeof resources>` is the type of what it takes, for a button that says why not.
-
-What may not compile any more:
-
-- Code that reads `until` out of a `Held` of its own gets `number | Date | null`. Take `Kept` for what Grant hands out, or `Number(until)`.
 - `change` of a fixture for `testAdapter` gets `Kept[]`, where `until` is a number and never null. A `(held: Held[]) => …` still fits.
+
+## @priemskiyyy/grant-hono 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-orpc 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-effect 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-drizzle 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-react 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-vue 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-solid 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-svelte 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-http 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-simulcast 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-devtools 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
+
+## @priemskiyyy/grant-cli 0.2.0 - 2026-12-30
+
+- Requires `@priemskiyyy/grant` 0.2. It has no other change.
 
 ## @priemskiyyy/grant 0.1.0 - 2026-12-29
 

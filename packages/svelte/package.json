@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-svelte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Svelte 5 runes for Grant: a button that knows whether, and why not.",
   "type": "module",
   "license": "MIT",
@@ -48,7 +48,7 @@
     "grant"
   ],
   "peerDependencies": {
-    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "@priemskiyyy/grant": ">=0.2.0 <0.3",
     "svelte": ">=5.7.0 <6"
   },
   "devDependencies": {

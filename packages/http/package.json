@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-http",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Grant over HTTP: loads what somebody may do from your own server, and again when it may have changed.",
   "type": "module",
   "license": "MIT",
@@ -46,7 +46,7 @@
     "grant"
   ],
   "peerDependencies": {
-    "@priemskiyyy/grant": ">=0.1.0 <0.2"
+    "@priemskiyyy/grant": ">=0.2.0 <0.3"
   },
   "devDependencies": {
     "@priemskiyyy/grant": "workspace:*",
