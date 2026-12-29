@@ -350,3 +350,16 @@ test("nobody has a role after it was taken away, not even for a moment", async (
 
   expect(problems).toEqual([]);
 });
+
+test("the line speaks as soon as it is open, because an iPhone does not see it before", async () => {
+  const { body } = await ask("cleo", "GET", "/rights/events");
+  const reader = body?.getReader();
+
+  // Without the first line this waits until the test is over its time.
+  expect(await reader?.read()).toEqual({
+    done: false,
+    value: new TextEncoder().encode(": connected\n\n"),
+  });
+
+  await reader?.cancel();
+});

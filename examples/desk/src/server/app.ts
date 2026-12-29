@@ -78,6 +78,9 @@ export const app = new Hono()
         stream.writeSSE({ data: "changed" }).catch(() => stream.abort());
       });
 
+      // An iPhone says that it is connected only after the first byte. Without this it misses what changed while it was away.
+      await stream.write(": connected\n\n");
+
       await new Promise<void>((resolve) => {
         stream.onAbort(resolve);
       });
