@@ -91,6 +91,8 @@ export const stream: Listen = ({ changed }) => {
 };
 ```
 
+Let your server write something as soon as somebody connects, such as the comment `: connected`. An iPhone does not see an open connection before the first byte, and misses what changed until then.
+
 When a hundred things change together, it loads once at the beginning and once at the end.
 
 Whatever you choose, a screen is always a little late. That is fine, because the server asks again.
