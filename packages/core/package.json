@@ -1,0 +1,63 @@
+{
+  "name": "@priemskiyyy/grant",
+  "version": "0.1.0",
+  "description": "Who may do what, and why not, with the same answer on the server, in the database and on the button.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/grant.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/grant/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/grant",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./mock": {
+      "types": "./dist/mock.d.ts",
+      "import": "./dist/mock.js",
+      "default": "./dist/mock.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && tsc --noEmit -p tsconfig.bare.json && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "authorization",
+    "permissions",
+    "rbac",
+    "abac",
+    "access-control",
+    "roles",
+    "typescript",
+    "react",
+    "react-native",
+    "cloudflare-workers",
+    "grant",
+    "tanstack-intent"
+  ]
+}
