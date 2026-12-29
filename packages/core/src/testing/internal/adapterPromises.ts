@@ -1,7 +1,7 @@
 import { isSame } from "src/living/isSame";
 import { readAnswer } from "src/living/readAnswer";
 import type { AnyAdapterFixture } from "src/types/AnyAdapterFixture";
-import type { Held } from "src/types/Held";
+import type { Kept } from "src/types/Kept";
 
 type Tools = {
   /** Waits until it is so, and says whether it came. */
@@ -11,23 +11,23 @@ type Tools = {
 
 type Promised = (fixture: AnyAdapterFixture, tools: Tools) => Promise<boolean>;
 
-const NOTHING: Held[] = [];
-const SOMETHING: Held[] = [{ role: "admin", on: { type: "team", id: "t1" } }];
+const NOTHING: Kept[] = [];
+const SOMETHING: Kept[] = [{ role: "admin", on: { type: "team", id: "t1" } }];
 
 /** A whole second, because many databases keep no more. */
 const LATER = 4_000_000_000_000;
 
-const ENDING: Held[] = [
+const ENDING: Kept[] = [
   { role: "admin", on: { type: "team", id: "t1" }, until: LATER },
 ];
 
-const SEVERAL: Held[] = [
+const SEVERAL: Kept[] = [
   { role: "admin", on: { type: "team", id: "t1" } },
   { role: "admin", on: { type: "team", id: "t2" } },
   { role: "viewer", on: "everywhere" },
 ];
 
-const CUSTOM: Held[] = [
+const CUSTOM: Kept[] = [
   { role: { name: "Night shift", can: ["ticket.read"] }, on: "everywhere" },
 ];
 

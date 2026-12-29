@@ -2,6 +2,17 @@
 
 All packages have one version.
 
+## Unreleased
+
+### @priemskiyyy/grant
+
+- `until` may be a `Date` as well, wherever you hand roles to Grant: in `held` of `with`, `start` and an adapter, and in `give`. What comes out stays a number, and so do JSON and `HeldOf`.
+
+What may not compile any more:
+
+- Code that reads `until` out of a `Held` of its own gets `number | Date | null`. Take `Kept` for what Grant hands out, or `Number(until)`.
+- `change` of a fixture for `testAdapter` gets `Kept[]`, where `until` is a number and never null. A `(held: Held[]) => …` still fits.
+
 ## @priemskiyyy/grant 0.1.0 - 2026-12-29
 
 The first version.

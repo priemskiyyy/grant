@@ -72,12 +72,16 @@ exports[`what comes from outside > what it says about each of them 1`] = `
     "error": [GrantError: Grant: \`on\` of held[0] is neither "everywhere" nor { type, id } with text in both.],
     "status": "unavailable",
   },
+  "an end that is a broken date": {
+    "error": [GrantError: Grant: \`until\` of held[0] is no moment. Give a \`Date\` or the milliseconds, and null for a role that does not end. JSON makes a text of a \`Date\`, so send the milliseconds.],
+    "status": "unavailable",
+  },
   "an end that is a text": {
-    "error": [GrantError: Grant: \`until\` of held[0] is no number. Give the moment in milliseconds, and null for a role that does not end.],
+    "error": [GrantError: Grant: \`until\` of held[0] is no moment. Give a \`Date\` or the milliseconds, and null for a role that does not end. JSON makes a text of a \`Date\`, so send the milliseconds.],
     "status": "unavailable",
   },
   "an end that is no number": {
-    "error": [GrantError: Grant: \`until\` of held[0] is no number. Give the moment in milliseconds, and null for a role that does not end.],
+    "error": [GrantError: Grant: \`until\` of held[0] is no moment. Give a \`Date\` or the milliseconds, and null for a role that does not end. JSON makes a text of a \`Date\`, so send the milliseconds.],
     "status": "unavailable",
   },
   "no list": {

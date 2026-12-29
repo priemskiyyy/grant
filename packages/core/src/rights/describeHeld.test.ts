@@ -5,6 +5,7 @@ test("one role, where it works and for how long", () => {
   expect([
     describeHeld({ role: "editor", on: { type: "folder", id: "f1" } }),
     describeHeld({ role: "editor", on: "everywhere", until: 0 }),
+    describeHeld({ role: "editor", on: "everywhere", until: new Date(0) }),
     describeHeld({ role: "editor", on: "everywhere", until: Infinity }),
     describeHeld({ role: "editor", on: "everywhere", until: null }),
     describeHeld({
@@ -13,6 +14,7 @@ test("one role, where it works and for how long", () => {
     }),
   ]).toEqual([
     "editor on folder f1",
+    "editor everywhere, until 1970-01-01T00:00:00.000Z",
     "editor everywhere, until 1970-01-01T00:00:00.000Z",
     "editor everywhere",
     "editor everywhere",

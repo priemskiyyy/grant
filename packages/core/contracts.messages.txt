@@ -36,6 +36,8 @@ src/contracts/rights.contracts.ts
     TS2322 Type '"planet"' is not assignable to type '"channel" | "conversation" | "payment" | "workspace"'.
   a `Date` does not survive JSON
     TS2322 Type 'Date' is not assignable to type 'number'.
+  a text is no moment, as JSON makes it of a `Date`
+    TS2322 Type 'string' is not assignable to type 'number | Date | null'.
   everybody is `anyone` already
     TS2322 Type '"anyone"' is not assignable to type '"admin" | "lead" | "member" | "owner" | CustomRole<"channel.change" ...  | "payment.read" | "payment.refund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename">'.
   the rules look at `teams`

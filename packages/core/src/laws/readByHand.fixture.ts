@@ -165,7 +165,8 @@ export const readByHand = (options: Options): string => {
   const all: Held[] = [...held, { role: "anyone", on: "everywhere" }];
 
   const live = all.filter(({ until, on }) => {
-    const isOver = typeof until === "number" && until <= now;
+    const isOver =
+      until !== undefined && until !== null && Number(until) <= now;
 
     return !isOver && isHere(on);
   });
