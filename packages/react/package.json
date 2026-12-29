@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React hooks for Grant: a button that knows whether, and why not. On phones and on the web.",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "grant"
   ],
   "peerDependencies": {
-    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "@priemskiyyy/grant": ">=0.2.0 <0.3",
     "react": ">=19.2.0 <20"
   },
   "devDependencies": {

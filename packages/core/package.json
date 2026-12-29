@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Who may do what, and why not, with the same answer on the server, in the database and on the button.",
   "type": "module",
   "license": "MIT",

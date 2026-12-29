@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-effect",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Grant for Effect: every reason why somebody may not is an error with a tag.",
   "type": "module",
   "license": "MIT",
@@ -46,7 +46,7 @@
     "grant"
   ],
   "peerDependencies": {
-    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "@priemskiyyy/grant": ">=0.2.0 <0.3",
     "effect": ">=4.0.0 <5"
   },
   "devDependencies": {

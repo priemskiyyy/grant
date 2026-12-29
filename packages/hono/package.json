@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-hono",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Grant for Hono: a route that finds the object, checks it, and hands it on.",
   "type": "module",
   "license": "MIT",
@@ -46,7 +46,7 @@
     "grant"
   ],
   "peerDependencies": {
-    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "@priemskiyyy/grant": ">=0.2.0 <0.3",
     "hono": ">=4.10.0 <6"
   },
   "devDependencies": {
