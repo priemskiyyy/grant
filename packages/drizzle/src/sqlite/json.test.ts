@@ -6,6 +6,9 @@ import { drizzle } from "src/drizzle";
 import { createD1 } from "src/laws/createD1.fixture";
 import { expect, test } from "vitest";
 
+/** Deeper than SQLite reads, and JavaScript does. */
+const DEEP = `${"[".repeat(1100)}${"]".repeat(1100)}`;
+
 const notes = sqliteTable("notes", {
   id: text("id").primaryKey(),
   text: blob("text", { mode: "json" }).$type<unknown>(),
@@ -47,8 +50,7 @@ test("json in a blob is there or not, and no row stops the list of everybody", a
   add("2 null", null);
   add("3 there", '{"by":"ada"}');
   add("4 there", '"null"');
-  // More than SQLite reads, and JavaScript does.
-  add("5 there", `${"[".repeat(1100)}${"]".repeat(1100)}`);
+  add("5 there", DEEP);
   // Null for some decoders, and a mistake for others.
   add("6 unsure", "\uFEFFnull");
   add("7 there, and broken", "{oops");
@@ -60,4 +62,40 @@ test("json in a blob is there or not, and no row stops the list of everybody", a
     "5 there",
     "7 there, and broken",
   ]);
+});
+
+test("a list of JSON is asked what it has, and no row stops the list of everybody", async () => {
+  const database = new DatabaseSync(":memory:");
+  const db = connect(createD1(database));
+
+  const lists = sqliteTable("lists", {
+    id: text("id").primaryKey(),
+    tags: text("tags", { mode: "json" }).$type<string[]>().notNull(),
+  });
+
+  const list = resource<{ id: string; tags: string[] }>()({
+    can: ["read"],
+    roles: { reader: { read: { tags: { has: "a" } } } },
+  });
+
+  const { read } = new Grant({ resources: { list } }).with({
+    who: { id: "ada" },
+    held: [{ role: "reader", on: "everywhere" }],
+  }).list;
+
+  database.exec("create table lists (id text primary key, tags text)");
+
+  const add = database.prepare("insert into lists values (?, ?)");
+
+  add.run("1 has it", '["b","a"]');
+  add.run("2 without", '["b"]');
+  add.run("3 deep", DEEP);
+  add.run("4 broken", '["a"');
+
+  const found = await db
+    .select({ id: lists.id })
+    .from(lists)
+    .where(drizzle(read, lists));
+
+  expect(found).toEqual([{ id: "1 has it" }]);
 });
