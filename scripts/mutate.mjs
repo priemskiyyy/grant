@@ -108,7 +108,7 @@ const runVitest = (copy, options) =>
       {
         cwd: copy,
         timeout: LONGEST,
-        env: { ...process.env, CI: "true", GRANT_SEED },
+        env: { ...process.env, CI: "true", NO_COLOR: "1", GRANT_SEED },
       },
       (error, stdout, stderr) => {
         const output = stripVTControlCharacters(`${stdout}\n${stderr}`);
