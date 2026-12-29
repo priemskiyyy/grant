@@ -6,7 +6,7 @@ All packages have the same version. Each one has its own tag, such as `grant-v0.
 
 ## Before a release
 
-1. See a role disappear on a real iPhone and a real Android phone, [as described here](CONTRIBUTING.md#on-a-real-phone).
+1. See a role disappear on a real iPhone and a real Android phone, [as described here](CONTRIBUTING.md#on-a-real-phone). 0.1.0 went out before anybody had done it.
 2. Raise the version in every `package.json`, in the peer range of every package and in the skill, and write the changelog. `pnpm test:release` finds what does not fit.
 3. Put the date in the headings of `CHANGELOG.md`. A release with `Unreleased` stops.
 4. Run `pnpm check`. Merge.
