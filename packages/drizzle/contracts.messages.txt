@@ -1,0 +1,24 @@
+src/contracts/drizzle.contracts.ts
+  a number is no list, also not of a list that nobody can change
+    TS2322 Type 'PgColumn<{ name: "number"; tableName: "wrong"; dataType: "number"; columnType: "PgInteger"; data: number ... : never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: string[]; }; }'.
+      Type 'number' is not assignable to type 'string[]'.
+  a number is never one of these ids
+    TS2322 Type 'PgColumn<{ name: "number"; tableName: "wrong"; dataType: "number"; columnType: "PgInteger"; data: number ... mn: never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: string; }; }'.
+      Type 'number' is not assignable to type 'string'.
+  a bigint and a number are never the same
+    TS2322 Type 'PgColumn<{ name: "large"; tableName: "wrong"; dataType: "bigint"; columnType: "PgBigInt64"; data: bigint ... mn: never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: number; }; }'.
+      Type 'bigint' is not assignable to type 'number'.
+  without `mode: "number"` it is read as text
+    TS2322 Type 'PgColumn<{ name: "written"; tableName: "wrong"; dataType: "string"; columnType: "PgNumeric"; data: strin ... mn: never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: number; }; }'.
+      Type 'string' is not assignable to type 'number'.
+  nobody said what is in this JSON
+    TS2322 Type 'PgColumn<{ name: "json"; tableName: "wrong"; dataType: "json"; columnType: "PgJsonb"; data: unknown; dri ... : never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: string[]; }; }'.
+      Type 'unknown' is not assignable to type 'string[]'.
+  a list and one value
+    TS2322 Type 'PgColumn<{ name: "title"; tableName: "wrong"; dataType: "string"; columnType: "PgText"; data: string; dr ... : never; identity: undefined; generated: undefined; }, {}, {}>' is not assignable to type '{ _: { data: string[]; }; }'.
+      Type 'string' is not assignable to type 'string[]'.
+  no column of this table is a field of the rules
+    TS2559 Type 'PgTableWithColumns<{ name: "wrong"; schema: undefined; columns: { number: PgColumn<{ name: "number"; tab ... undefined; generated: undefined; }, {}, {}>; }; dialect: "pg"; }>' has no properties in common with type 'Columns<Doc>'.
+  the whole resource, and not one question about it
+    TS2345 Argument of type 'RightsOf<{ readonly doc: Resource<Doc, Who, "read", { viewer: Role<Doc, "read", Who>; }, NoR ... size: unknown; state: unknown; tags: unknown; created: unknown; title: unknown; enableRLS: unknown; }, never, unknown>'.
+      Type 'RightsOf<{ readonly doc: Resource<Doc, Who, "read", { viewer: Role<Doc, "read", Who>; }, NoRules, { team ... known; tags: unknown; created: unknown; title: unknown; enableRLS: unknown; }, never, unknown>': ever, where, needs, why

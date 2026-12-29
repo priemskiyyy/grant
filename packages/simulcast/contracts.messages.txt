@@ -1,0 +1,6 @@
+src/contracts/simulcast.contracts.ts
+  nobody knows where to listen
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'SimulcastOptions<MessageEvent<any>>'.
+      Property 'channel' is missing in type '{}' but required in type 'SimulcastOptions<MessageEvent<any>>'.
+  the channel is one for each person, or everybody loads for everybody
+    TS2322 Type 'string' is not assignable to type '(who: string) => string'.

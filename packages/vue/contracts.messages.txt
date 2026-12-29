@@ -1,0 +1,15 @@
+src/contracts/composables.contracts.ts
+  there is no such action
+    TS2339 Property 'fly' does not exist on type 'RightsOf<{ folder: Resource<Folder, Who, "delete" | "read" | "rename",  ... ame", Who>; editor: Role<Folder, "delete" | "read" | "rename", Who>; }, NoRules, { team: unknown; }, {}>; }, "folder">'.
+  there is no such resource
+    TS2339 Property 'ticket' does not exist on type 'Rights<{ folder: Resource<Folder, Who, "delete" | "read" | "rename", ... ad" | "rename", Who>; editor: Role<Folder, "delete" | "read" | "rename", Who>; }, NoRules, { team: unknown; }, {}>; }>'.
+  a decision is no yes or no, because it can be unknown as well
+    TS2322 Type 'ComputedRef<Decision<never, "editor" | "viewer", FieldOf<Folder>>>' is not assignable to type 'ComputedRef<boolean>'.
+      Type 'Yes' is not assignable to type 'boolean'.
+  an answer is read, and nobody writes it
+    TS2540 Cannot assign to 'value' because it is a read-only property.
+  a Grant with other rules
+    TS2322 Type 'Grant<{ readonly ticket: Resource<{ id: string; }, Who, "read", { agent: Role<{ id: string; }, "read", W ... ad" | "rename", Who>; editor: Role<Folder, "delete" | "read" | "rename", Who>; }, NoRules, { team: unknown; }, {}>; }>'.
+      Property 'folder' is missing in type '{ readonly ticket: Resource<{ id: string; }, Who, "read", { agent: Role< ... ead" | "rename", Who>; editor: Role<Folder, "delete" | "read" | "rename", Who>; }, NoRules, { team: unknown; }, {}>; }'.
+  somebody without an id
+    TS2741 Property 'id' is missing in type '{}' but required in type '{ [x: string]: Plain | Plain[]; id: string; }'.

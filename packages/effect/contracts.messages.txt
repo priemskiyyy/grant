@@ -1,0 +1,15 @@
+src/contracts/effect.contracts.ts
+  there is no such action
+    TS2339 Property 'fly' does not exist on type '{ create: EffectNeed<{ ticket: Resource<{ readonly id: string; readonly ... n" | "agent" | "customer" | "robot">; note: Lock<"admin" | "agent" | "customer" | "robot">; }>; }, "ticket.delete">; }'.
+  there is no such resource
+    TS2339 Property 'person' does not exist on type '{ ticket: { create: EffectNeed<{ ticket: Resource<{ readonly id: str ... | "agent" | "customer" | "robot">; note: Lock<"admin" | "agent" | "customer" | "robot">; }>; }, "ticket.delete">; }; }'.
+  half an object would be a defect at the first request
+    TS2345 Argument of type '{ id: string; }' is not assignable to parameter of type '{ readonly id: string; readonly tea ... donly assignee: string | null; readonly state: "closed" | "open"; readonly isLocked: boolean; readonly note: string; }'.
+      Type '{ id: string; }' is missing the following properties from type '{ readonly id: string; readonly team: st ... y state: "closed" | "open"; readonly isLocked: boolean; readonly note: string; }': team, assignee, state, isLocked, note
+  a ticket has no colour
+    TS2353 Object literal may only specify known properties, and 'colour' does not exist in type 'Part<{ readonly id: str ... only assignee: string | null; readonly state: "closed" | "open"; readonly isLocked: boolean; readonly note: string; }>'.
+  who asks is an id, and not the whole person
+    TS2375 Type 'typeof CurrentUser' is not assignable to type 'Effect<string | null, never, CurrentUser>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '{ id: string; }' is not assignable to type 'string'.
+  only a `never` has a name
+    TS2345 Argument of type '"Never"' is not assignable to parameter of type '"Hidden" | "NoRole" | "NotThisRow" | readonly ["Hidden" | "NoRole" | "NotThisRow", ...("Hidden" | "NoRole" | "NotThisRow")[]]'.

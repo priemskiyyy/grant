@@ -1,0 +1,68 @@
+src/contracts/orpc.contracts.ts
+  there is no such action
+    TS2345 Argument of type '"ticket.fly"' is not assignable to parameter of type '("person.read" | "person.rename" | "ticket.create" | "ticket.delete" | "ticket.edit" | "ticket.read" | "ticket.reply" | "webhook.send") & AskForOneAction'.
+  there is no such action
+    TS2344 Type '"ticket.fly"' does not satisfy the constraint '"person.read" | "person.rename" | "ticket.create" | "ticket.delete" | "ticket.edit" | "ticket.read" | "ticket.reply" | "webhook.send"'.
+  a ticket and no person
+    TS2322 Type 'Ticket' is not assignable to type 'Person | Promise<Person | null | undefined> | null | undefined'.
+      Property 'teams' is missing in type 'Ticket' but required in type 'Person'.
+  your app keeps the person who asks under this name
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourContextHas<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourContextHas<"person">'.
+  half an object would be a mistake at the first call
+    TS2322 Type '{ id: string; }' is not assignable to type 'Ticket | Promise<Ticket | null | undefined> | null | undefined'.
+      Type '{ id: string; }' is missing the following properties from type 'Ticket': team, assignee, author, state, and 2 more.
+  a ticket has no colour
+    TS2322 Type '() => { colour: string; }' is not assignable to type '(call: OrpcCall<Context, unknown>) => Part<Ticket> | Promise<Part<Ticket>>'.
+      Type '{ colour: string; }' is not assignable to type 'Part<Ticket> | Promise<Part<Ticket>>'.
+  before `.input` nobody has checked what they sent
+    TS18046 'input' is of type 'unknown'.
+  a list has no object, so nobody hands one on
+    TS2339 Property 'ticket' does not exist on type 'MergedCurrentContext<Context, { rights: Rights<{ ticket: Resource<Ti ...  Resource<{ id: string; }, Person, "send", { admin: Role<{ id: string; }, "send", Person>; }, NoRules, {}, {}>; }>; }>'.
+  nobody asked, so there are no rights
+    TS2339 Property 'rights' does not exist on type 'Context'.
+  nobody knows who asks
+    TS2345 Argument of type 'OrpcRights<{ ticket: Resource<Ticket, Person, "create" | "delete" | "edit" | "read" | "reply ... n>; }, NoRules, {}, {}>; }>; }, unknown, unknown, ORPCErrorConstructorMap<Record<never, never>>, Record<never, never>>'.
+      Property 'person' is missing in type 'Record<never, never>' but required in type 'Context'.
+  who asks is an id, and not the whole person
+    TS2322 Type '({ person }: Context) => Person' is not assignable to type '(context: Context) => string | Promise<string | null> | null'.
+      Type 'Person' is not assignable to type 'string | Promise<string | null> | null'.
+  your app keeps the person who asks under this name, and a guest has nobody there
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourContextHas<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourContextHas<"person">'.
+  a procedure finds what somebody sent under this name
+    TS2345 Argument of type '"ticket.edit"' is not assignable to parameter of type '"ticket.edit" & AddAsBecauseYourContextHas<"changes">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourContextHas<"changes">'.
+  a procedure finds the rights under this name
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & AddAsBecauseYourContextHas<"rights">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourContextHas<"rights">'.
+  nobody knows under which of them it is
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether it is there
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  every name in the context would be a ticket
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows which of the two it is
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether there is a name
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  every name that begins with this one would be a ticket
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  with a name every variable would be a ticket, and nobody knows whether there is one
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether there is a name, and which one
+    TS2345 Argument of type '"ticket.edit"' is not assignable to parameter of type '"ticket.edit" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether it is a ticket or a webhook
+    TS2345 Argument of type '"ticket.read" | "webhook.send"' is not assignable to parameter of type '("ticket.read" | "webhook.send") & AskForOneAction'.
+      Type '"ticket.read"' is not assignable to type '("ticket.read" | "webhook.send") & AskForOneAction'.
+  one of the two has it
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourContextHas<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourContextHas<"person">'.

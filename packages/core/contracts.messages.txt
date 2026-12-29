@@ -1,0 +1,154 @@
+src/contracts/grant.contracts.ts
+  there is no such code
+    TS2345 Argument of type '"no luck"' is not assignable to parameter of type 'GrantErrorCode'.
+src/contracts/rights.contracts.ts
+  nobody explains the rule `deleted`
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ status: "no"; because: "never"; rule: "deleted"; }>' has no call signatures.
+  nothing forbids reading, so there is no `never` to explain
+    TS2769 No overload matches this call.
+      Type '"never"' is not assignable to type 'Pattern<"field" | "role" | "row"> | undefined'.
+  a part of an object could miss what `never` looks at
+    TS2345 Argument of type '{ id: string; }' is not assignable to parameter of type 'Conversation'.
+      Type '{ id: string; }' is missing the following properties from type 'Conversation': workspace, channel, team, assignee, and 4 more.
+  there is no such action
+    TS2339 Property 'fly' does not exist on type 'RightsOf<{ workspace: Resource<Workspace, Person, "invite" | "leave" |  ... e: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }, "conversation">'.
+  there is no such resource
+    TS2339 Property 'team' does not exist on type 'Rights<{ workspace: Resource<Workspace, Person, "invite" | "leave" | " ...  readonly approve: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }>'.
+  a conversation has no colour
+    TS2322 Type '"colour"' is not assignable to type 'FieldOf<Conversation>'.
+  whether the note is there depends on who asks
+    TS2322 Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+  a payment has no lead
+    TS2345 Argument of type '"lead"' is not assignable to parameter of type '"admin" | "owner" | CustomRole<"channel.chan ...  | "payment.read" | "payment.refund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename">'.
+  an action that is nowhere in the code
+    TS2820 Type '"channel.raed"' is not assignable to type '"channel.change" | "channel.create" | "channel.invite" | "cha ... efund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename"'. Did you mean '"channel.read"'?
+  this list may be empty, and then nobody was asked and it is a yes
+    TS2556 A spread argument must either have a tuple type or be passed to a rest parameter.
+  there is no such action, and nobody knows whether there is one behind a name from outside
+    TS2721 Cannot invoke an object which is possibly 'null'.
+  a role that is nowhere in the code
+    TS2322 Type '"laed"' is not assignable to type '"admin" | "lead" | "member" | "owner" | CustomRole<"channel.change" | ...  | "payment.read" | "payment.refund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename">'.
+  an action that is nowhere in the code
+    TS2820 Type '"payment.raed"' is not assignable to type '"channel.change" | "channel.create" | "channel.invite" | "cha ... efund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename"'. Did you mean '"payment.read"'?
+  a place that nothing is inside of
+    TS2322 Type '"planet"' is not assignable to type '"channel" | "conversation" | "payment" | "workspace"'.
+  a `Date` does not survive JSON
+    TS2322 Type 'Date' is not assignable to type 'number'.
+  everybody is `anyone` already
+    TS2322 Type '"anyone"' is not assignable to type '"admin" | "lead" | "member" | "owner" | CustomRole<"channel.change" ...  | "payment.read" | "payment.refund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename">'.
+  the rules look at `teams`
+    TS2741 Property 'teams' is missing in type '{ id: string; }' but required in type '{ id: string; teams: string[]; refunds?: number; }'.
+  nobody decided what a member may
+    TS2741 Property 'member' is missing in type '{ nobody: { read: "role"; rename: "role"; invite: "role"; leave: "role"; ... ead" | "rename", Person>; }, { readonly leave: { readonly last: { readonly owner: Ref<"id", string>; }; }; }, {}, {}>>'.
+  reading is never forbidden
+    TS2322 Type '"never"' is not assignable to type 'Expected<never>'.
+  the rules look at `teams`, so a test needs somebody who has some
+    TS2554 Expected 2 arguments, but got 1.
+  there is no such role
+    TS2322 Type '"boss of all"' is not assignable to type '"admin" | "lead" | "member" | "owner" | CustomRole<"channel.ch ...  | "payment.read" | "payment.refund" | "workspace.invite" | "workspace.leave" | "workspace.read" | "workspace.rename">'.
+  a row without an `id` is on no place
+    TS2344 Type '{ name: string; }' does not satisfy the constraint '{ id: string; }'.
+      Property 'id' is missing in type '{ name: string; }' but required in type '{ id: string; }'.
+  nothing forbids reading, so nobody has to explain it
+    TS2322 Type '"field" | "role" | "row"' is not assignable to type '"never"'.
+      Type '"row"' is not assignable to type '"never"'.
+  there is no such action
+    TS2339 Property 'fly' does not exist on type 'RightsOf<{ workspace: Resource<Workspace, Person, "invite" | "leave" |  ... e: { readonly own: { readonly approvedBy: Ref<"id", string>; }; }; }, { workspace: unknown; }, {}>; }, "conversation">'.
+src/contracts/rules.contracts.ts
+  an unknown action in a role
+    TS2322 Type '"write"' is not assignable to type '"read"'.
+  an unknown action in a role with conditions
+    TS2353 Object literal may only specify known properties, and 'write' does not exist in type '"read"[] | { read?: Rule<Row, Who>; }'.
+  an unknown field
+    TS2322 Type '{ read: { colour: string; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Object literal may only specify known properties, and 'colour' does not exist in type 'Where<Row, Who> | Where<Row, Who>[]'.
+  a value that the field never has
+    TS2322 Type '{ read: { state: "gone"; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type '"gone"' is not assignable to type 'ConditionOfOne<"closed" | "open", Who> | undefined'.
+  only numbers are compared, because a database sorts text in its own way
+    TS2322 Type '{ read: { day: { lte: string; }; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Object literal may only specify known properties, and 'lte' does not exist in type 'Ref<string, string> | { not: string | Ref<string, string> | List<string>; } | { in: Ref<string, string> | List<string>; }'.
+  a list has something, it is not something
+    TS2322 Type '{ read: { tags: string; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type 'string' is not assignable to type 'ConditionOfList<string, Who>'.
+  a moment that no phone and no JSON can compare
+    TS2322 Type '{ read: { since: Date; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type 'Date' is not assignable to type '"A rule compares only text, numbers, true, false and null, or a list of them. Keep a moment as a number."'.
+  of a moment only whether there is one
+    TS2322 Type '{ read: { deleted: Date; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Property 'not' is missing in type 'Date' but required in type '{ not: null; }'.
+  an id is text and no number
+    TS2322 Type '{ read: { total: Ref<"id", string>; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type 'string' is not assignable to type 'number'.
+  an unknown role in `only`
+    TS2322 Type '"b"' is not assignable to type '"a"'.
+  an unknown field in `only`
+    TS2353 Object literal may only specify known properties, and 'colour' does not exist in type '{ id: Lock<"a">; tags: Lock<"a">; state: Lock<"a">; deleted: Lock<"a">; total: Lock<"a">; day: Lock<"a">; since: Lock<"a">; }'.
+  an unknown field in `inside`
+    TS2322 Type '"team"' is not assignable to type 'Way<Row> | Way<Row>[]'.
+  the list of all ancestors is no single id
+    TS2322 Type '"tags"' is not assignable to type 'Way<Row> | Way<Row>[]'.
+  a single id is no list, so nobody would ever be inside
+    TS2322 Type '{ has: "day"; }' is not assignable to type 'Way<Row> | Way<Row>[]'.
+      Type '"day"' is not assignable to type '"tags"'.
+  an unknown field, also for who else has it
+    TS2322 Type '{ shared: "team"; }' is not assignable to type 'Way<Row> | Way<Row>[]'.
+      Type '"team"' is not assignable to type 'Straight<Row> | undefined'.
+  a list without a word would be read as one id
+    TS2322 Type '{ shared: "tags"; }' is not assignable to type 'Way<Row> | Way<Row>[]'.
+      Type '"tags"' is not assignable to type 'Straight<Row> | undefined'.
+  text is no list, although it has a length and an index
+    TS2322 Type '{ read: { day: { in: string; }; }; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type 'string' is not assignable to type 'Ref<string, string> | List<string> | undefined'.
+  a rule is data and no function
+    TS2322 Type '{ read: () => boolean; }' is not assignable to type 'Role<Row, "read", Who>'.
+      Type '() => boolean' is not assignable to type 'Rule<Row, Who> | undefined'.
+  an unknown action in `never`, beside a known one
+    TS2322 Type '{ old: { state: "closed"; }; }' is not assignable to type '{ readonly old: { readonly state: "closed"; }; } & NoAction<"wirte">'.
+      Property 'mistake' is missing in type '{ old: { state: "closed"; }; }' but required in type 'NoAction<"wirte">'.
+  an unknown field in `never`, beside a known one
+    TS2322 Type '"red"' is not assignable to type '"red" & NoField<"colour">'.
+      Type 'string' is not assignable to type 'NoField<"colour">'.
+  a fact that this person never has
+    TS2322 Type '{ read: { region: Ref<"region">; }; }' is not assignable to type 'Role<Order, "read", Person>'.
+      Type '"region"' is not assignable to type 'FactFor<Person, string>'. Did you mean '"regions"'?
+  a number is never a region
+    TS2322 Type '{ read: { region: Ref<"limit">; }; }' is not assignable to type 'Role<Order, "read", Person>'.
+      Type '"limit"' is not assignable to type 'FactFor<Person, string>'.
+  the id of a team is never the id of a user
+    TS2322 Type '{ read: { owner: Ref<"teams">; }; }' is not assignable to type 'Role<Branded, "read", { id: UserId; teams: TeamId[]; }>'.
+      Type '"teams"' is not assignable to type '"id"'.
+  a fact that nobody can compare
+    TS2344 Type '{ id: string; since: Date; }' does not satisfy the constraint 'Facts<{ id: string; since: Date; }>'.
+      Type 'Date' is not assignable to type 'Plain | List<Plain> | undefined'.
+src/contracts/testing.contracts.ts
+  a move of an action that nobody asks for
+    TS2353 Object literal may only specify known properties, and 'change' does not exist in type '{ read?: Partial<Doc>[]; }'.
+  a move of an action that there is not
+    TS2353 Object literal may only specify known properties, and 'move' does not exist in type '{ read?: Partial<Doc>[]; change?: Partial<Doc>[]; }'.
+  a move into a field that there is not
+    TS2353 Object literal may only specify known properties, and 'tema' does not exist in type 'Partial<Doc>'.
+  an action that there is not
+    TS2322 Type '"delete"' is not assignable to type '"change" | "read"'.
+  a rule looks at `limit`, so the person of the test needs one
+    TS2345 Argument of type '{ grant: Grant<{ doc: Resource<Doc, { id: string; limit: number; }, "read", { viewer: Role<D ... number; }, "read", { viewer: Role<Doc, "read", { id: string; limit: number; }>; }, NoRules, {}, {}>; }, "doc", "read">'.
+      Property 'who' is missing in type '{ grant: Grant<{ doc: Resource<Doc, { id: string; limit: number; }, "read", ...  {}>; }>; type: "doc"; rows: Doc[]; ask: () => true; }' but required in type '{ who: { id: string; limit: number; }; }'.
+  a list without its action
+    TS2345 Argument of type '{ grant: Grant<{ doc: Resource<Doc, Who, "change" | "read", { editor: Role<Doc, "change" | " ... oc, "change" | "read", Who>; viewer: Role<Doc, "change" | "read", Who>; }, NoRules, { team: unknown; }, {}>; }, "doc">'.
+      Property 'action' is missing in type '{ grant: Grant<{ doc: Resource<Doc, Who, "change" | "read", { editor: Ro ... wer: Role<Doc, "change" | "read", Who>; }, NoRules, { team: unknown; }, {}>; }>; }) => string[] | Promise<string[]>; }'.
+  a role that is nowhere in the rules
+    TS2820 Type '"veiwer"' is not assignable to type '"editor" | "viewer" | CustomRole<"doc.change" | "doc.read">'. Did you mean '"viewer"'?
+  an action that this type does not have
+    TS2322 Type '"fly"' is not assignable to type '"change" | "read"'.
+  a role of a customer with an action that there is not
+    TS2322 Type '"doc.fly"' is not assignable to type '"doc.change" | "doc.read"'.
+  an object without all of its fields
+    TS2739 Type '{ id: string; }' is missing the following properties from type 'Doc': team, author, size
+  it has to say whether it was done
+    TS2322 Type 'string' is not assignable to type 'boolean | Promise<boolean>'.
+  a resource that there is not
+    TS2322 Type '"dog"' is not assignable to type '"doc"'.
+  an action that a doc does not have
+    TS2322 Type '"delete"' is not assignable to type '"change" | "read"'.

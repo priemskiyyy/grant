@@ -1,0 +1,10 @@
+src/contracts/devtools.contracts.ts
+  the rules have no such role
+    TS2322 Type '"ghost"' is not assignable to type '"editor" | "viewer" | CustomRole<"folder.delete" | "folder.read">'.
+  the rules have no such action
+    TS2322 Type '"folder.fly"' is not assignable to type '"folder.delete" | "folder.read"'.
+  the preview belongs to another Grant
+    TS2322 Type 'Preview<{ folder: Resource<Folder, Who, "delete" | "read", { viewer: Role<Folder, "delete" | "read", Who ... eadonly song: Resource<{ id: string; }, Who, "play", { fan: Role<{ id: string; }, "play", Who>; }, object, {}, {}>; }>'.
+      Property 'song' is missing in type '{ folder: Resource<Folder, Who, "delete" | "read", { viewer: Role<Folder,  ... readonly song: Resource<{ id: string; }, Who, "play", { fan: Role<{ id: string; }, "play", Who>; }, object, {}, {}>; }'.
+  the panel shows what a recorder has heard, because the first screen asked before it was there
+    TS2353 Object literal may only specify known properties, and 'grant' does not exist in type '{ recorder: Recorder; into?: HTMLElement; }'.

@@ -1,0 +1,63 @@
+src/contracts/hono.contracts.ts
+  there is no such action
+    TS2345 Argument of type '"ticket.fly"' is not assignable to parameter of type '("person.read" | "person.rename" | "ticket.create" | "ticket.delete" | "ticket.edit" | "ticket.read" | "ticket.reply" | "webhook.send") & AskForOneAction'.
+  a ticket and no person
+    TS2345 Argument of type '() => Ticket' is not assignable to parameter of type '(context: Context<Env, any, {}>) => Person | Promise<Person | null | undefined> | null | undefined'.
+      Property 'teams' is missing in type 'Ticket' but required in type 'Person'.
+  your app keeps the person who asks under this name
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourAppHasAVariable<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourAppHasAVariable<"person">'.
+  your app keeps the person who asks under this name, and a guest has nobody there
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourAppHasAVariable<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourAppHasAVariable<"person">'.
+  a route finds what somebody sent under this name
+    TS2345 Argument of type '"ticket.edit"' is not assignable to parameter of type '"ticket.edit" & AddAsBecauseYourAppHasAVariable<"changes">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourAppHasAVariable<"changes">'.
+  a route finds the rights under this name
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & AddAsBecauseYourAppHasAVariable<"rights">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourAppHasAVariable<"rights">'.
+  nobody knows under which of them it is
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether it is there
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  every variable would be a ticket
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows which of the two it is
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether there is a name
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  every name that begins with this one would be a ticket
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  with a name every variable would be a ticket, and nobody knows whether there is one
+    TS2345 Argument of type '"ticket.read"' is not assignable to parameter of type '"ticket.read" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether there is a name, and which one
+    TS2345 Argument of type '"ticket.edit"' is not assignable to parameter of type '"ticket.edit" & SayOneName'.
+      Type 'string' is not assignable to type 'SayOneName'.
+  nobody knows whether it is a ticket or a webhook
+    TS2345 Argument of type '"ticket.read" | "webhook.send"' is not assignable to parameter of type '("ticket.read" | "webhook.send") & AskForOneAction'.
+      Type '"ticket.read"' is not assignable to type '("ticket.read" | "webhook.send") & AskForOneAction'.
+  one of the two has it
+    TS2345 Argument of type '"person.read"' is not assignable to parameter of type '"person.read" & AddAsBecauseYourAppHasAVariable<"person">'.
+      Type 'string' is not assignable to type 'AddAsBecauseYourAppHasAVariable<"person">'.
+  half an object would be a mistake at the first request
+    TS2322 Type '{ id: string; }' is not assignable to type 'Ticket | Promise<Ticket | null | undefined> | null | undefined'.
+      Type '{ id: string; }' is missing the following properties from type 'Ticket': team, assignee, author, state, and 2 more.
+  a ticket has no colour
+    TS2322 Type '() => { colour: string; }' is not assignable to type '(context: Context<Env, any, {}>) => Part<Ticket> | Promise<Part<Ticket>>'.
+      Type '{ colour: string; }' is not assignable to type 'Part<Ticket> | Promise<Part<Ticket>>'.
+  a list has no object, so nobody hands one on
+    TS2769 No overload matches this call.
+      Argument of type '"ticket"' is not assignable to parameter of type 'never'.
+  nobody asked, so there are no rights
+    TS2769 No overload matches this call.
+      Argument of type '"rights"' is not assignable to parameter of type 'never'.
+  who asks is an id, and not the whole person
+    TS2322 Type '(context: Context<Env>) => Person' is not assignable to type '(context: Context<Env, any, {}>) => string | Promise<string | null> | null'.
+      Type 'Person' is not assignable to type 'string | Promise<string | null> | null'.

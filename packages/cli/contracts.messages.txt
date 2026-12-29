@@ -1,0 +1,16 @@
+src/contracts/config.contracts.ts
+  your own people, or everybody made from one: not both
+    TS2322 Type '{ id: string; }' is not assignable to type 'undefined'.
+  without a Grant there is nothing to ask
+    TS2345 Argument of type '{ attack: {}; }' is not assignable to parameter of type '{ grant: Grant<Resources>; } & Omit<GrantConfig<NoInfer<Resources>>, "grant">'.
+      Property 'grant' is missing in type '{ attack: {}; }' but required in type '{ grant: Grant<Resources>; }'.
+  there is no such resource
+    TS2561 Object literal may only specify known properties, but 'tickets' does not exist in type '{ team?: (id: string)  ... omise<Found<Team>>; ticket?: (id: string) => Found<Ticket> | Promise<Found<Ticket>>; }'. Did you mean to write 'ticket'?
+  that is another object
+    TS2322 Type '() => { id: string; }' is not assignable to type '(id: string) => Found<Ticket> | Promise<Found<Ticket>>'.
+      Type '{ id: string; }' is missing the following properties from type 'Ticket': team, assignee
+  the rules look at the teams of a person, so somebody has to say them
+    TS2322 Type '{ rows: Ticket[]; ask: () => true; }' is not assignable to type 'AttackOptions<NoInfer<{ readonly ticket ... ly team: Resource<Team, Who, "read", { member: Role<Team, "read", Who>; }, NoRules, {}, {}>; }>, "ticket"> | undefined'.
+      Property 'who' is missing in type '{ rows: Ticket[]; ask: () => true; }' but required in type '{ who: { [x: string]: Plain | Plain[]; id: string; } & { id: string; teams: string[]; }; }'.
+  there is no such action
+    TS2322 Type '"fly"' is not assignable to type '"read" | "reply"'.

@@ -1,0 +1,10 @@
+src/contracts/http.contracts.ts
+  there is no server without an address
+    TS2345 Argument of type '{ timeout: number; }' is not assignable to parameter of type 'HttpOptions'.
+      Property 'url' is missing in type '{ timeout: number; }' but required in type 'HttpOptions'.
+  a signal says how it stops
+    TS2322 Type 'void' is not assignable to type '() => void'.
+  a pause is a number
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'number'.
+  React Native hands its `AppState` over, because this package does not know it
+    TS2554 Expected 1 arguments, but got 0.
