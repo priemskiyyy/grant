@@ -1,0 +1,182 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`every fact of the rules is a line that a review can read 1`] = `
+{
+  "channel inside workspace": [
+    "workspace is its id",
+  ],
+  "channel.change by admin": [
+    "always",
+  ],
+  "channel.change by lead": [
+    "always",
+  ],
+  "channel.change by owner": [
+    "always",
+  ],
+  "channel.create by admin": [
+    "always",
+  ],
+  "channel.create by owner": [
+    "always",
+  ],
+  "channel.invite by admin": [
+    "always",
+  ],
+  "channel.invite by lead": [
+    "always",
+  ],
+  "channel.invite by owner": [
+    "always",
+  ],
+  "channel.read by admin": [
+    "always",
+  ],
+  "channel.read by lead": [
+    "always",
+  ],
+  "channel.read by member": [
+    "isArchived is false",
+  ],
+  "channel.read by owner": [
+    "always",
+  ],
+  "conversation inside channel": [
+    "channel is its id",
+  ],
+  "conversation inside workspace": [
+    "workspace is its id",
+  ],
+  "conversation.assign by admin": [
+    "always",
+  ],
+  "conversation.assign by lead": [
+    "always",
+  ],
+  "conversation.assign by owner": [
+    "always",
+  ],
+  "conversation.create by admin": [
+    "always",
+  ],
+  "conversation.create by lead": [
+    "always",
+  ],
+  "conversation.create by member": [
+    "always",
+  ],
+  "conversation.create by owner": [
+    "always",
+  ],
+  "conversation.delete by admin": [
+    "always",
+  ],
+  "conversation.delete by owner": [
+    "always",
+  ],
+  "conversation.delete never open": [
+    "state is not "done"",
+  ],
+  "conversation.note only read": [
+    "admin",
+    "lead",
+    "member",
+    "owner",
+  ],
+  "conversation.note only write": [
+    "admin",
+    "lead",
+    "owner",
+  ],
+  "conversation.read by admin": [
+    "always",
+  ],
+  "conversation.read by lead": [
+    "always",
+  ],
+  "conversation.read by member": [
+    "followers has me",
+    "team is my teams",
+    "team is null",
+  ],
+  "conversation.read by owner": [
+    "always",
+  ],
+  "conversation.reply by admin": [
+    "always",
+  ],
+  "conversation.reply by lead": [
+    "always",
+  ],
+  "conversation.reply by member": [
+    "assignee is me",
+    "assignee is null and team is my teams",
+  ],
+  "conversation.reply by owner": [
+    "always",
+  ],
+  "conversation.reply never deleted": [
+    "deleted is not null",
+  ],
+  "conversation.reply never done": [
+    "state is "done"",
+  ],
+  "payment inside workspace": [
+    "workspace is its id",
+  ],
+  "payment.approve by admin": [
+    "approvedBy is null",
+  ],
+  "payment.approve by owner": [
+    "always",
+  ],
+  "payment.approve never own": [
+    "approvedBy is me",
+  ],
+  "payment.read by admin": [
+    "always",
+  ],
+  "payment.read by owner": [
+    "always",
+  ],
+  "payment.refund by admin": [
+    "amount is at least 1 and amount is at most my refunds",
+  ],
+  "payment.refund by owner": [
+    "always",
+  ],
+  "workspace.invite by admin": [
+    "always",
+  ],
+  "workspace.invite by owner": [
+    "always",
+  ],
+  "workspace.leave by admin": [
+    "always",
+  ],
+  "workspace.leave by member": [
+    "always",
+  ],
+  "workspace.leave by owner": [
+    "always",
+  ],
+  "workspace.leave never last": [
+    "owner is me",
+  ],
+  "workspace.read by admin": [
+    "always",
+  ],
+  "workspace.read by member": [
+    "always",
+  ],
+  "workspace.read by owner": [
+    "always",
+  ],
+  "workspace.rename by admin": [
+    "always",
+  ],
+  "workspace.rename by owner": [
+    "always",
+  ],
+}
+`;
