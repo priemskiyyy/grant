@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+dist
+node_modules
+.idea
+.artifacts
+docs/.vitepress/cache
+docs/.vitepress/dist
+.svelte-kit
