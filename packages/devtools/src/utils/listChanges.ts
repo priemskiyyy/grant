@@ -1,8 +1,8 @@
 import { isSame } from "@priemskiyyy/grant";
-import type { Diagnostics, Held } from "@priemskiyyy/grant";
+import type { Diagnostics, Kept } from "@priemskiyyy/grant";
 import type { Change } from "src/types/Change";
 
-const listMissing = (from: Held[], held: Held[]) =>
+const listMissing = (from: Kept[], held: Kept[]) =>
   from.filter((one) => !held.some((other) => isSame(one, other)));
 
 /** While another try is on its way, nobody knows how it goes. */

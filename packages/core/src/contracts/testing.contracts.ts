@@ -10,6 +10,7 @@ import { createRows } from "src/testing/createRows";
 import { plant } from "src/testing/plant";
 import { stress } from "src/testing/stress";
 import type { HeldOf } from "src/types/HeldOf";
+import type { TestPerson } from "src/types/TestPerson";
 import { expectTypeOf } from "vitest";
 
 type Doc = { id: string; team: string; author: string; size: number };
@@ -33,6 +34,19 @@ const grant = new Grant({ resources: plain });
 const other = new Grant({ resources: factual });
 const row: Doc = { id: "d1", team: "t1", author: "ada", size: 1 };
 const rows = [row];
+
+/** Somebody that a test writes down itself, without rules. The end is what a database has, and no `Date`. */
+export const person: TestPerson = {
+  name: "an editor",
+  loaded: {
+    who: null,
+    held: [{ role: "editor", on: "everywhere", until: null }],
+  },
+};
+
+expectTypeOf(person.loaded.held[0]?.until).toEqualTypeOf<
+  number | null | undefined
+>();
 
 /** Never run: only the types are asked. */
 export const contracts = [

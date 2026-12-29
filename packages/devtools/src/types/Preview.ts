@@ -1,10 +1,10 @@
 import type {
   Adapter,
-  Held,
   HeldOf,
   ObservableValue,
   Resources,
 } from "@priemskiyyy/grant";
+import type { Seen } from "src/types/Seen";
 
 /** An adapter that can say something else about the roles, for as long as you want. */
 export type Preview<Rules extends Resources = Resources> = {
@@ -15,5 +15,5 @@ export type Preview<Rules extends Resources = Resources> = {
   /** The real roles again. */
   stop: () => void;
   /** What the screen pretends right now, or `null`. */
-  seen: ObservableValue<Held[] | null>;
+  seen: ObservableValue<Seen[] | null>;
 };
