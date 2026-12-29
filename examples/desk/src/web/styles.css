@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  --line: color-mix(in srgb, currentColor 14%, transparent);
+  --soft: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 6rem;
+}
+
+header,
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.columns {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .columns {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+aside {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+li small,
+li em {
+  display: block;
+  color: var(--soft);
+}
+
+nav,
+.buttons {
+  display: flex;
+  gap: 0.375rem;
+}
+
+button,
+select {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  background: var(--line);
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+button[aria-pressed="true"] {
+  background: CanvasText;
+  color: Canvas;
+}
