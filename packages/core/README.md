@@ -2,7 +2,7 @@
 
 **Who may do what, and why not.** The rules are written once, as data, and the server, the query of a list and the button ask the same ones. This is the core. It knows no server, no database and no React.
 
-> Not published yet. [What was checked, and what was not](https://github.com/priemskiyyy/grant/blob/main/docs/verification.md).
+> This is the first version. [What was checked, and what was not](https://github.com/priemskiyyy/grant/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/grant
