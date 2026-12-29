@@ -7,7 +7,7 @@ description: "Who may do what, and why not: rules written once as data, and aske
 
 **Who may do what, and why not.** The rules are written once, as data. The server, the query of a list and the button ask the same ones, so they cannot disagree. A "no" comes with its reason.
 
-> This is the first version. Somebody saw a role disappear on an iPhone and on an Android phone. [What was checked](./verification.md).
+> This is an early version. Somebody saw a role disappear on an iPhone and on an Android phone. [What was checked](./verification.md).
 
 ```ts
 import { Grant, me, resource } from "@priemskiyyy/grant";

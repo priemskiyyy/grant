@@ -12,4 +12,4 @@ It needs a PostgreSQL: either `DATABASE_URL`, or its programs on this machine. `
 
 ## On a real phone
 
-This is the one check that no machine does for us, and nobody has done it yet: take a role away on the server, and see the button go away in a React Native app that is open. Use `foreground(AppState)` and `simulcast`. Then once more without a network, and once more after the app was in the background. Write the device, the version and what you saw into [What was checked](docs/verification.md#what-nobody-has-tried).
+No machine does this check for us, so somebody does it by hand: take a role away on the server, and see the button go away in a React Native app that is open. Then once more without a network, and once more after the app was in the background. [`examples/expo`](examples/expo/README.md) is the app for it, with the steps. Write the device, the version and what you saw into [What was checked](docs/verification.md#phones).

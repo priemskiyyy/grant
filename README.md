@@ -2,7 +2,7 @@
 
 **Who may do what, and why not.** Written once, as data, and asked by the server, the query of the list and the button. A "no" comes with its reason, and a test sends every kind of person to your real server.
 
-> This is the first version. The query agrees with the check in a real Postgres, SQLite and D1, with random rules and random rows. Somebody saw a role disappear on an iPhone and on an Android phone. [What was checked, and what was not](docs/verification.md).
+> This is an early version. The query agrees with the check in a real Postgres, SQLite and D1, with random rules and random rows. Somebody saw a role disappear on an iPhone and on an Android phone. [What was checked, and what was not](docs/verification.md).
 
 ```text
 if (user.role === "admin" || ticket.assignee === user.id) reply(ticket);
@@ -182,7 +182,7 @@ It answers in sentences, such as `agent of another team could reply k1`. `plant`
 
 It does not sign anybody in, and it does not keep the roles: [they are in your tables](docs/roles.md). A rule has no function and asks no database, because then the list could not say the same as the check. And a hidden button protects nothing. The server asks again, every time.
 
-The core depends on nothing and is 8.6 KB, minified and with gzip.
+The core depends on nothing and is 8.7 KB, minified and with gzip.
 
 ## Packages
 

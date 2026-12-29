@@ -124,6 +124,8 @@ A moment in milliseconds is no good revision, because two servers have two clock
 
 `until` is a moment: a `Date`, or its milliseconds. After it, the role gives nothing, also when nobody loads anything again: Grant sets an alarm, and the button goes away by itself.
 
+A screen compares it with the clock of its own device. Where that clock is wrong, a button stays too long or goes too early. Your server compares it with its own clock, and decides either way.
+
 So a column with a date goes in as it is, wherever you hand roles to Grant: in `grant.with`, in what an adapter answers, and in `give`. What comes out of Grant, such as in `grant.diagnostics`, is always the number.
 
 **What goes over the network has to be the number.** JSON makes a text of a `Date`, and a text is an end that nobody can read. Then none of the rights of this person are loaded, and every answer is `unknown`. So a server that answers with roles sends `until?.getTime() ?? null`. `HeldOf` is what you write down, and there `until` is a number for the same reason.
