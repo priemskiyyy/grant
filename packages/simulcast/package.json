@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/grant-simulcast",
+  "version": "0.1.0",
+  "description": "Grant over Simulcast: a role that goes away takes the button with it, on every open screen.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/grant.git",
+    "directory": "packages/simulcast"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/grant/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/grant",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "authorization",
+    "permissions",
+    "rbac",
+    "access-control",
+    "simulcast",
+    "realtime",
+    "websocket",
+    "grant"
+  ],
+  "peerDependencies": {
+    "@priemskiyyy/grant": ">=0.1.0 <0.2",
+    "@priemskiyyy/simulcast": ">=0.4.0 <1"
+  },
+  "devDependencies": {
+    "@priemskiyyy/grant": "workspace:*",
+    "@priemskiyyy/simulcast": "0.4.1",
+    "@priemskiyyy/simulcast-websocket": "0.4.1"
+  }
+}
