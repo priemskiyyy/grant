@@ -1,6 +1,8 @@
+import { isDate } from "src/utils/isDate";
+
 /** A moment in milliseconds, or `NaN` for what is none. */
 export const readMoment = (moment: unknown): number => {
-  if (moment instanceof Date) {
+  if (isDate(moment)) {
     return moment.getTime();
   }
 

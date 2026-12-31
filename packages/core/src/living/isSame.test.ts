@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { isSame } from "src/living/isSame";
 import { expect, test } from "vitest";
 
@@ -34,6 +35,24 @@ test.each<{ name: string; one: unknown; other: unknown; is: boolean }>([
     one: Object.create(null),
     other: {},
     is: true,
+  },
+  {
+    name: "two of another realm",
+    one: runInNewContext('({ status: "no", needs: ["a"] })'),
+    other: runInNewContext('({ status: "no", needs: ["a"] })'),
+    is: true,
+  },
+  {
+    name: "one of another realm and one of ours",
+    one: runInNewContext('({ status: "no", needs: ["a"] })'),
+    other: { status: "no", needs: ["a"] },
+    is: true,
+  },
+  {
+    name: "two dates of another realm",
+    one: runInNewContext("new Date(1)"),
+    other: runInNewContext("new Date(2)"),
+    is: false,
   },
   { name: "two sets", one: new Set([1]), other: new Set([2]), is: false },
   { name: "two dates", one: new Date(1), other: new Date(2), is: false },

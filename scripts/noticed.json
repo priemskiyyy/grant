@@ -344,5 +344,7 @@
   "oRPC takes a getter of a class for a wrong name": "packages/orpc/src/orpc.test.ts > the names of what a procedure gets > a context may be an object of a class",
   "Hono blames a name when a session is over": "packages/hono/src/hono.test.ts > the names of what a route gets > 503 when somebody else asks and the object is not the reason, because then nobody can say who it is",
   "a mistake in Hono takes a name": "packages/hono/src/hono.test.ts > the names of what a route gets > a mistake that somebody caught has taken no name",
-  "a server asks the database for nobody in particular": "packages/core/src/Grant.test.ts > one person on a server > for() without an id is a mistake and not a guest"
+  "a server asks the database for nobody in particular": "packages/core/src/Grant.test.ts > one person on a server > for() without an id is a mistake and not a guest",
+  "what comes from another realm is never the same": "packages/core/src/living/isSame.test.ts > two of another realm: true",
+  "an end that is a date of another realm is refused": "packages/core/src/Grant.test.ts > what comes from outside > an end that is a date of another realm is a date"
 }
