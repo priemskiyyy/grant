@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-hono",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Grant for Hono: a route that finds the object, checks it, and hands it on.",
   "type": "module",
   "license": "MIT",
