@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-vue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vue composables for Grant: a button that knows whether, and why not.",
   "type": "module",
   "license": "MIT",

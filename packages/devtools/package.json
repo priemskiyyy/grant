@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-devtools",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Devtools for Grant: what somebody has, the last answers with their reasons, and the screen as somebody else sees it.",
   "type": "module",
   "license": "MIT",

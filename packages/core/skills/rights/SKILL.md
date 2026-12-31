@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach that a rule is written once as data, that the server asks it every time through needs or where, that every answer is handled with its reason, that a change is two questions, and that attack proves every route."
   type: core
   library: "@priemskiyyy/grant"
-  library_version: "0.2.0"
+  library_version: "0.2.1"
 sources:
   - src/types/Definition.ts
   - src/types/Decision.ts

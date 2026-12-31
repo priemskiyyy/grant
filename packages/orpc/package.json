@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-orpc",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Grant for oRPC: a middleware that finds the object, checks it, and hands it on.",
   "type": "module",
   "license": "MIT",

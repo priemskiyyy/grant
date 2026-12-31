@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/grant-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The grant command: why somebody may not, what every role may do, and an attack on your own server.",
   "type": "module",
   "license": "MIT",

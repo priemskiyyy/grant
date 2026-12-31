@@ -2,6 +2,60 @@
 
 All packages have one version.
 
+## @priemskiyyy/grant 0.2.1 - 2026-12-31
+
+- What comes from another JavaScript realm is read like what comes from yours. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. A finished app is hardly affected, because it has one realm.
+  - `isSame` said that two answers of another realm are never the same, and now looks at what is in them. The bindings for React, Vue, Solid and Svelte compare what you select with it.
+  - `until` may be a `Date` of another realm. It was refused as "no moment", so nobody got a right too much.
+
+## @priemskiyyy/grant-hono 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-orpc 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-effect 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-drizzle 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-react 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-vue 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-solid 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-svelte 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-http 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-simulcast 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-devtools 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
+## @priemskiyyy/grant-cli 0.2.1 - 2026-12-31
+
+- Nothing new here. All packages have one version.
+
 ## @priemskiyyy/grant 0.2.0 - 2026-12-30
 
 - **Breaking:** `until` of the type `Held` is `number | Date | null`, and was `number | null`. Code of yours that reads it out of a `Held` may not compile any more. What Grant hands out has the type `Kept`, where `until` is a number or is not there, so take that type for it. Where you read a `Held` of your own, ask for `until instanceof Date` first and take `until.getTime()`. Nothing changes in your database or in what goes over the wire.
