@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { GrantError } from "src/errors/GrantError";
 import { Grant } from "src/Grant";
 import { FOLDER, resources } from "src/laws/office.fixture";
@@ -245,6 +246,21 @@ describe("what comes from outside", () => {
     expect(grant.rights.get().folder.rename(FOLDER)).toMatchObject({
       because: "role",
     });
+  });
+
+  test("an end that is a date of another realm is a date", async () => {
+    const until: unknown = runInNewContext("new Date(1000)");
+    const held = [{ role: "editor", on: "everywhere", until }];
+
+    const answer = await ask({ revision: 1, who: { id: "ada" }, held });
+
+    if (answer.status !== "ok") {
+      throw new Error("It was read.");
+    }
+
+    expect(answer.rights.folder.rename(FOLDER).status).toBe("yes");
+    vi.setSystemTime(1000);
+    expect(answer.rights.folder.rename(FOLDER).status).toBe("no");
   });
 
   test("what is changed afterwards changes no right", () => {

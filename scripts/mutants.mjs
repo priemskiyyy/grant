@@ -905,8 +905,21 @@ export const mutants = [
   {
     name: "two sets of names say the same",
     file: `${core}/living/isSame.ts`,
-    before: "return prototype === Object.prototype || prototype === null;",
+    before:
+      "return prototype === null || Object.getPrototypeOf(prototype) === null;",
     after: "return true;",
+  },
+  {
+    name: "what comes from another realm is never the same",
+    file: `${core}/living/isSame.ts`,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+  },
+  {
+    name: "an end that is a date of another realm is refused",
+    file: `${core}/utils/isDate.ts`,
+    before: 'Object.prototype.toString.call(value) === "[object Date]"',
+    after: "value instanceof Date",
   },
   {
     name: "Hono forgets to say no",
